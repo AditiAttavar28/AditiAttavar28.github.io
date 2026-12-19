@@ -1,0 +1,89 @@
+{
+  "name": "Aditi Attavar",
+  "tagline": "Analyst. Innovator. Storyteller.",
+  "intro": "Exploring consumer behaviour, business strategy, and product innovation through the lens of data.",
+  "location": "Los Angeles, CA",
+  "heroImage": "assets/img/hero.jpg",
+  "heroImageAlt": "Aditi smiling, standing outdoors at an evening venue with lights behind her",
+  "about": {
+    "title": "A little about me",
+    "lead": "I've always been curious. It just shows up in different forms.",
+    "paragraphs": [
+      "Growing up in Mysore, I wanted to try everything at least once. I gave nearly every sport a fair shot, and at 16 that same pull took me trekking to Saurkundi Pass in the Himalayas with my high school friends.",
+      "Somewhere between trying every sport and studying computer science, I realized many of the answers I was looking for were hiding in data: in patterns, and in the small details that connect one thing to another. That took me from building software at Hewlett Packard Enterprise to the MS in Business Analytics at USC Marshall. Today my questions are mostly about people and businesses: why someone trusts a brand and still doesn't buy it, which trade-off a company should make, and what the numbers actually support. That's what pulls me toward consumer insights, marketing and business analytics. (It's also why my day isn't complete without a Murdle puzzle.)",
+      "Stories have stayed with me just as long. I was the five-year-old who was happiest on a stage, and I'm still the person who leaves a film wondering why the director framed a scene that way. That instinct shapes my work: finding the pattern is only half the job. The other half is showing it, in a dashboard or a single chart, clearly enough that someone can act on it.",
+      "Some of my most meaningful years were with Make A Difference, first teaching children and later leading the city team. They taught me how much it matters to keep showing up for someone.",
+      "Wherever I go next, I want to keep asking why, and use what I find to help people make better decisions about their customers, their products and their business."
+    ],
+    "photos": [
+      {
+        "src": "assets/img/about/usc-marshall-cohort.jpg",
+        "alt": "Aditi's cohort in white caps on the steps of Widney Alumni House at USC",
+        "area": "a",
+        "pos": "50% 62%"
+      },
+      {
+        "src": "assets/img/about/usc-friends-selfie.jpg",
+        "alt": "Aditi and four friends smiling in a selfie at USC",
+        "area": "b",
+        "pos": "50% 35%"
+      },
+      {
+        "src": "assets/img/about/tommy-trojan.jpg",
+        "alt": "Aditi with friends posing in front of the Tommy Trojan statue",
+        "area": "c",
+        "pos": "50% 78%"
+      },
+      {
+        "src": "assets/img/about/saurkundi-pass.jpg",
+        "alt": "A large trekking group in yellow jackets on snow at Saurkundi Pass, holding an Indian flag, with Himalayan peaks behind",
+        "area": "d",
+        "pos": "50% 70%"
+      },
+      {
+        "src": "assets/img/about/vvce-graduation.jpg",
+        "alt": "Aditi and five classmates holding their degrees at the VVCE graduation",
+        "area": "e",
+        "pos": "50% 45%"
+      },
+      {
+        "src": "assets/img/about/hpe-team.jpg",
+        "alt": "Aditi with colleagues in front of a green wall at HPE",
+        "area": "f",
+        "pos": "50% 55%"
+      }
+    ]
+  },
+  "education": [
+    {
+      "degree": "Master of Science in Business Analytics",
+      "school": "USC Marshall School of Business",
+      "date": "Expected May 2027"
+    },
+    {
+      "degree": "Bachelor of Engineering (B.E.), Computer Science",
+      "school": "Vidyavardhaka College of Engineering (VVCE)",
+      "date": "July 2024"
+    }
+  ],
+  "contact": [
+    {
+      "label": "Email",
+      "value": "Aditi.Attavar.2026@marshall.usc.edu",
+      "url": "mailto:Aditi.Attavar.2026@marshall.usc.edu",
+      "icon": "mail"
+    },
+    {
+      "label": "LinkedIn",
+      "value": "aditi-attavar",
+      "url": "https://www.linkedin.com/in/aditi-attavar/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "GitHub",
+      "value": "AditiAttavar28",
+      "url": "https://github.com/AditiAttavar28",
+      "icon": "github"
+    }
+  ]
+}

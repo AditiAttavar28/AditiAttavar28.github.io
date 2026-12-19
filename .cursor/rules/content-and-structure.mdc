@@ -1,0 +1,45 @@
+---
+description: How content is stored and how to add or edit projects, experience, education and About Me.
+globs: ["content/**", "assets/js/**", "scripts/**"]
+alwaysApply: true
+---
+
+# Where things live
+- `content/site.json`: name, tagline, intro, hero photo, About Me (`lead`, short `paragraphs`, up to 3 `photos` with captions; keep it to ~150–200 words), education (degree + school only, shown in the hero; no GPA), contact tiles
+- `content/experience.json`: one entry per company, newest first, each with a `roles` list (newest role first). Optional `logo` path; without one, the `short` initials show
+- `content/projects.json`: projects in display order
+- `assets/js/main.js`: renders everything; components are small functions (aboutPhoto, experienceCard, projectCard, projectDetail, detailSection). Content changes should NOT need edits here
+- `assets/js/github.js`: fills empty project fields from GitHub (description → hook, homepage → demo, last update). Manual JSON always wins
+- `scripts/add-project.mjs owner/repo`: adds a hidden draft project; `scripts/check-content.mjs` validates everything
+
+# Project schema
+- Card: `id`, `show`, `title`, `subtitle`, `metaLabel`, `cta` (button text), `category` (Product | Marketing Analytics | Data Analytics), `type` (Project | Case Study | Research collection | Collection), `year`, `badge`, `hook`, `tags`, `image`/`imageAlt` or `cover`, `repo`, `demo`, `links`
+- Detail view (`detail`): `headline`, `team`, `overview`, `stats` [{value,label}], `sections` [{title, text | points | steps | pairs [{from,to}] | image+caption}], `more` [{title, points}] shown as expandable
+- Choose sections that fit the project: a product case uses problem / what we built / product decision; an analysis uses question / approach / findings / chart. Don't force one template
+- Use `steps` only for a real sequence
+- A project can instead have `page` pointing to a dedicated story page in `case-studies/` (see dyson-airwrap.html and assets/css/case-study.css). Keep those pages around a 2–3 minute read, editorial headings, every number traceable to the report
+- `repo` is optional: case studies can use `links` with `icon` report | video | dashboard (add `card: true` to show the icon on the card)
+
+# Collections
+- Marketing Analytics is a collection: one card in the All view (`"collection": true`), with its projects marked `"hub": "marketing-analytics"`. Never show a hub member as its own card in the All view
+- The collection page (`case-studies/marketing-analytics.html`) renders from projects.json via `assets/js/hub.js`; `featured` = flagship entry
+
+# Labels and metadata
+- Mark collaborative work with `"group": true` (shows "Group project" / "Group case study"). Never label individual work as solo or individual
+- No reading times, no extra badges or labels beyond category, type/group, year and genuine awards
+- On case-study pages, the meta line is: `Group case study · course or context · term` (drop "Group" for individual work)
+
+# Writing rules
+1. Change words in the JSON, never in HTML templates.
+2. Never invent facts: no made-up metrics, dates, employers, awards, tools or personal details. Leave a field out and ask Aditi.
+3. The card `hook` is 1–2 short sentences that open with the real-world question or the surprising finding, and differ in shape from project to project.
+4. `tags` list only tools actually used in that project.
+5. Voice: first person, plain, specific, sentence case. Avoid "leveraged", "passionate", "cutting-edge", "synergy", exclamation marks.
+6. Images: `assets/img/projects/` (cards) and `assets/img/projects/details/` (detail charts), .jpg/.png under ~300 KB, always with alt text. Logos: `assets/img/logos/`, square PNG/SVG.
+7. After editing JSON, run `node scripts/check-content.mjs`.
+8. Keep it dependency-free: plain HTML, CSS, JS. No frameworks or npm packages unless Aditi asks.
+
+- Collections: a project with `collection: true` is a hub card; members use `hub` and `hubGroup`; group headings live in `content/collections.json`; `assets/js/hub.js` renders the collection page.
+
+- Projects section: no filters. The home grid shows collection cards only (2×2 on desktop, one column under 760px). Every project lives inside a collection via `hub`.
+- Documents: PDFs in `assets/docs/` open through `viewer.html` (PDF.js in `assets/vendor/pdfjs/`). Never link straight to a PDF or add download buttons; use View Report / View Analysis / View Memo / View Presentation.

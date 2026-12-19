@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Insurance Loss Analytics · Aditi Attavar</title>
+  <meta name="claude:search" content="A data analytics project page in a personal portfolio: Insurance Loss Analytics. Readers see the business question, key figures, approach, findings with charts, and links to the code. Black background with magenta accents.">
+  <meta name="description" content="Does your car predict your next insurance claim, or does your loyalty? Across 39,928 policies, how long someone had stayed with their insurer mattered more than anything about their vehicle.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/case-study.css">
+</head>
+<body class="dp">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../index.html">Aditi Attavar</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="cs-back" href="data-analytics.html">← Business Intelligence &amp; Data Analytics</a>
+        <div class="cs-hero-grid">
+          <div>
+            <p class="award-chip">1st place, MSBA Showcase</p>
+            <h1>Insurance Loss Analytics</h1>
+            <p class="cs-dek">Does your car predict your next insurance claim, or does your loyalty? Across 39,928 policies, how long someone had stayed with their insurer mattered more than anything about their vehicle.</p>
+            <p class="cs-meta">Group project · Insurance &amp; Risk Analytics · 2026</p>
+          </div>
+          <figure class="cs-hero-img chart-hero" style="aspect-ratio:16/10"><img src="../assets/img/projects/insurance.jpg" alt="Charts showing loss cost and claim rate falling as policy duration increases" style="object-fit:contain"></figure>
+        </div>
+        <p class="my-contribution"><strong>My contribution:</strong> I worked on data cleaning, analysis and modeling.</p>
+      </div>
+    </section>
+
+    <section class="cs tint">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <p class="num">Overview</p>
+          <h2>Predicting claims so an insurer can price risk fairly.</h2>
+          <p>Insurers that misprice premiums overcharge safe drivers, who leave, and undercharge risky ones, who stay. We built models to predict whether each policy would claim and how much it would cost, then translated them into pricing and retention advice.</p>
+        </div>
+        <div class="cs-stats"><div><b>0.70 → 0.79</b><span>ROC-AUC for claim prediction, on held-out data</span></div><div><b>22.4% vs 3.3%</b><span>claim rate: first-year vs 10+ year policies</span></div><div><b>39,928</b><span>policies in the training data</span></div></div>
+      </div>
+    </section>
+
+    <section class="cs">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <h2>The challenge</h2>
+          <p>Claim costs were zero for 89% of policies and extremely skewed for the rest. Ordinary regression handles that shape badly, and accuracy alone hides how rare claims are.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs tint">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <h2>How we approached it</h2>
+          <ol class="step-list"><li>Cleaned the data: dropped 453 corrupt rows and filled missing fuel types in the test set with a Random Forest classifier.</li><li>Set a Tweedie GLM baseline, a model built for zero-heavy, long-tailed costs.</li><li>Compared XGBoost and LightGBM with Tweedie loss, then stacked them with a Random Forest under a Ridge meta-model.</li><li>Trained an XGBoost classifier for claim likelihood, weighting the rare claim class and tuning with cross-validation.</li><li>Explained the models with SHAP and grouped customers into four K-means segments.</li></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <h2>What we found</h2>
+          <ul class="verdict-list plain"><li>Policy tenure was the strongest signal in all three models. Behavior and contract history outranked horsepower, weight and fuel type.</li><li>Cancellation history formed a U-shape: customers with a few past cancellations claimed least (5.5–6.1%), while those with none claimed at 13.1%.</li><li>The $0–200 and $400–600 premium bands had the highest losses relative to premium, making them the first candidates for a pricing review.</li></ul>
+        </div>
+        <figure class="cs-photo chart"><img src="../assets/img/projects/details/insurance-shap.jpg" alt="SHAP feature importance chart with policy duration as the top feature" loading="lazy"><figcaption>Policy duration dominates the loss-cost model&#x27;s SHAP importance.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="cs tint">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <h2>Model results in detail</h2>
+          <ul class="verdict-list plain"><li>Claim cost: the stacking ensemble cut validation MSE by 2.4% against the GLM baseline (LC 324,175 → 316,465).</li><li>A two-stage model (predict a claim, then its cost) did 13–19% worse, because first-stage errors carried through, so we rejected it.</li><li>The claim threshold was set to 0.71 so the predicted claim rate (11.01%) matched the historical 11.23%.</li><li>Limits: the validation split was random rather than time-based, and segment findings are associations, not causes.</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs cs-end">
+      <div class="wrap">
+        <div class="cs-actions">
+          <a class="btn primary" href="https://github.com/AditiAttavar28/Insurance-Loss-Analytics" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn" href="../viewer.html?doc=assets%2Fdocs%2Finsurance-loss-report.pdf&amp;title=Insurance+Loss+Analytics%3A+final+report&amp;back=case-studies%2Finsurance-loss-analytics.html">View Report</a>
+          <a class="btn" href="data-analytics.html">Back to the collection</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© <span id="year">2026</span> Aditi Attavar</span>
+      <span>Los Angeles, CA</span>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

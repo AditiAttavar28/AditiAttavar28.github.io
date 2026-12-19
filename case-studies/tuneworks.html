@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TuneWorks Pricing and Customer Analysis · Aditi Attavar</title>
+  <meta name="claude:search" content="A data analytics project page in a personal portfolio: TuneWorks Pricing and Customer Analysis. Readers see the business question, key figures, approach, findings with charts, and links to the code. Black background with magenta accents.">
+  <meta name="description" content="An entertainment agency was charging some talent segments about 280% more than others. Its own booking database showed where the pricing stopped making sense.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/case-study.css">
+</head>
+<body class="dp">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../index.html">Aditi Attavar</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="cs-back" href="data-analytics.html">← Business Intelligence &amp; Data Analytics</a>
+        <div class="cs-hero-grid">
+          <div>
+            <p class="cs-kicker">Pricing &amp; Customer Analytics</p>
+            <h1>TuneWorks Pricing and Customer Analysis</h1>
+            <p class="cs-dek">An entertainment agency was charging some talent segments about 280% more than others. Its own booking database showed where the pricing stopped making sense.</p>
+            
+          </div>
+          <figure class="cs-hero-img chart-hero" style="aspect-ratio:16/10"><img src="../assets/img/projects/tuneworks.jpg" alt="Pareto chart of revenue by entertainer with a cumulative percentage line" style="object-fit:contain"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs tint">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <p class="num">Overview</p>
+          <h2>Reading an agency&#x27;s bookings like a consultant.</h2>
+          <p>TuneWorks manages entertainers, agents and client bookings, and had never used its relational database to test its pricing or marketing. Acting as consultants, I explored the data with SQL and turned it into pricing and targeting recommendations.</p>
+        </div>
+        <div class="cs-stats"><div><b>~280%</b><span>pricing gap across talent segments</span></div><div><b>Top 20%</b><span>of clients identified as high-demand</span></div></div>
+      </div>
+    </section>
+
+    <section class="cs">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <h2>Business question</h2>
+          <p>Is TuneWorks pricing its talent consistently, and which clients should marketing focus on?</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs tint">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <h2>Approach</h2>
+          <ul class="verdict-list plain"><li>Built a data dictionary of the tables, columns and relationships.</li><li>Ran SQL exploratory analysis across entertainers, agents, customers and engagements.</li><li>Visualized the results in Python and an interactive Tableau dashboard.</li><li>Compared my independent analysis with a ChatGPT-assisted version of the same work.</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <h2>Key findings</h2>
+          <ul class="verdict-list plain"><li>Pricing varied by roughly 280% across talent segments, which became the basis for pricing recommendations.</li><li>The top 20% of high-demand clients were identified for targeted marketing and pricing.</li></ul>
+        </div>
+        <figure class="cs-photo chart"><img src="../assets/img/projects/details/tuneworks-agents.jpg" alt="Stacked bar chart of total sales by agent split into top client and other clients" loading="lazy"><figcaption>How much of each agent&#x27;s revenue depends on a single top client.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="cs cs-end tint">
+      <div class="wrap">
+        <div class="cs-actions">
+          <a class="btn primary" href="https://github.com/AditiAttavar28/SQL_Databases_For_Business_Analytics" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn" href="data-analytics.html">Back to the collection</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© <span id="year">2026</span> Aditi Attavar</span>
+      <span>Los Angeles, CA</span>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

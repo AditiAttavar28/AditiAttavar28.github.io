@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800">
+  <rect width="1280" height="800" fill="#141416"/>
+  <rect x="140" y="110" width="1000" height="430" rx="10" fill="#f4f4f6"/>
+  <polyline points="200,470 330,440 450,450 570,380 690,360 810,280 930,250 1060,170" fill="none" stroke="#e0218a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1060" cy="170" r="20" fill="#e0218a"/>
+  <g stroke="#d8d8de" stroke-width="3"><line x1="200" y1="500" x2="1080" y2="500"/></g>
+  <g fill="#2a2a30">
+    <path d="M150 640 q0 -40 40 -40 h80 q40 0 40 40 v70 h-160z"/><path d="M350 640 q0 -40 40 -40 h80 q40 0 40 40 v70 h-160z"/>
+    <path d="M550 640 q0 -40 40 -40 h80 q40 0 40 40 v70 h-160z"/><path d="M750 640 q0 -40 40 -40 h80 q40 0 40 40 v70 h-160z"/>
+    <path d="M950 640 q0 -40 40 -40 h80 q40 0 40 40 v70 h-160z"/>
+  </g>
+  <path d="M750 640 q0 -40 40 -40 h80 q40 0 40 40 v70 h-160z" fill="#e0218a"/>
+</svg>

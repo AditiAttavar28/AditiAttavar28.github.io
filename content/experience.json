@@ -1,0 +1,91 @@
+[
+  {
+    "company": "USC Auxiliary Services",
+    "short": "USC",
+    "logo": "assets/img/logos/usc-auxiliary-services.png",
+    "location": "Los Angeles, CA",
+    "roles": [
+      {
+        "title": "Assistant Database Management Analyst",
+        "dates": "May 2026 – Present",
+        "points": [
+          "Optimized enterprise database accuracy by conducting periodic pricing and inventory audits using Excel-based models to trace and resolve discrepancies between sources, reducing inventory waste by 12% and improving profitability by 5%.",
+          "Drove process efficiency across profit centers by identifying operational bottlenecks and building automated workflows that improved data integrity and saved 5 hours/week of manual troubleshooting.",
+          "Designed an automated monthly operational performance report using Python to analyze purchasing and spending patterns across 17 operational units."
+        ]
+      }
+    ]
+  },
+  {
+    "company": "Resilience, Inc.",
+    "short": "R",
+    "logo": "assets/img/logos/resilience.png",
+    "location": "Tampa, FL (remote)",
+    "roles": [
+      {
+        "title": "Data Analyst Intern",
+        "dates": "Jun 2026 – Aug 2026",
+        "points": [
+          "Led an independent research project, cleaning, validating, and analyzing CDC's 2023 Youth Risk Behavior Survey (20K+ records) through Python-based EDA to identify associations between bullying, cyberbullying and mental health outcomes.",
+          "Wrote an evidence-based policy report turning cross-tabulation and chi-square findings into school intervention recommendations."
+        ]
+      }
+    ]
+  },
+  {
+    "company": "Hewlett Packard Enterprise",
+    "short": "HPE",
+    "logo": "assets/img/logos/hpe.png",
+    "location": "Bengaluru, India",
+    "note": "Joined as an R&D intern and was converted to a full-time developer.",
+    "roles": [
+      {
+        "title": "Software Developer",
+        "dates": "Jan 2025 – Jul 2025",
+        "points": [
+          "Built monthly release-readiness scorecards consolidating sprint progress, test coverage, and readiness metrics, enabling stakeholder go/no-go decisions on 2 product releases.",
+          "Developed Python-based test automation frameworks, achieving 95% code coverage, and integrated them with CI/CD pipelines for continuous regression testing."
+        ]
+      },
+      {
+        "title": "R&D Intern",
+        "dates": "Feb 2024 – Jul 2024",
+        "points": [
+          "Streamlined initial environment setup and Kubernetes cluster deployment across 5 operating systems by automating a 30-step manual configuration using Ansible playbooks, significantly reducing setup time and improving operational efficiency."
+        ]
+      }
+    ]
+  },
+  {
+    "company": "Gnani.ai",
+    "short": "G",
+    "logo": "assets/img/logos/gnani.png",
+    "location": "Bengaluru, India",
+    "roles": [
+      {
+        "title": "Associate Software Developer",
+        "dates": "Aug 2024 – Nov 2024",
+        "points": [
+          "Optimized conversational workflows for 4 AI-powered chatbots and voice bots, analyzing 100K+ user conversations to identify failure patterns and improve conversational performance.",
+          "Presented Tableau insights to client stakeholders, recommending chatbot optimizations that improved call flow."
+        ]
+      }
+    ]
+  },
+  {
+    "company": "Mu Sigma",
+    "short": "MS",
+    "logo": "assets/img/logos/mu-sigma.png",
+    "location": "India",
+    "roles": [
+      {
+        "title": "Business Analyst Intern",
+        "dates": "Aug 2023 – Oct 2023",
+        "points": [
+          "Completed an intensive on-campus training and project-based internship at Mu Sigma, where I gained hands-on experience in Python, R, SQL, Machine Learning, and Statistical Analysis.",
+          "Modeled and analyzed intern performance datasets through EDA and predictive modeling, deriving actionable insights to evaluate learning progress and presenting findings to Mu Sigma managers to support data-driven decision-making."
+        ]
+      }
+    ]
+  }
+]

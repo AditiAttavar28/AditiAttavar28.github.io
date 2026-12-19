@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document · Aditi Attavar</title>
+  <meta name="claude:search" content="A document reader page in a personal portfolio: a slim dark bar with a back link and the document title, and the PDF's pages rendered one under another on a dark background, loading as the reader scrolls. Black background with magenta accents.">
+  <meta name="description" content="Read a report or presentation from Aditi Attavar's portfolio.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* Document viewer: one page per canvas, rendered on demand (PDF.js). No toolbar, no download control. */
+    body.viewer { background: var(--bg); }
+    .v-bar { position: sticky; top: 0; z-index: 10; background: var(--header-bg); border-bottom: 1px solid var(--header-line); backdrop-filter: blur(8px); }
+    .v-bar .wrap { display: flex; align-items: center; gap: 18px; min-height: 64px; }
+    .v-back { display: inline-flex; align-items: center; gap: 8px; color: var(--strong); font-weight: 600; font-size: 15px; text-decoration: none; padding: 8px 14px; border: 1px solid var(--outline); border-radius: 999px; white-space: nowrap; }
+    .v-back:hover, .v-back:focus-visible { border-color: var(--accent); color: var(--accent-ink); }
+    .v-title { flex: 1; min-width: 0; }
+    .v-title b { display: block; color: var(--strong); font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .v-title span { color: var(--soft); font-size: 13.5px; }
+    .v-pages { max-width: 1040px; margin: 0 auto; padding: 28px 16px 80px; display: grid; gap: 20px; }
+    .v-page { position: relative; background: var(--card); border-radius: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.45); overflow: hidden; width: 100%; }
+    .v-page.ready { background: #fff; }
+    .v-page:not(.ready)::after { content: ""; position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px; border-radius: 50%; border: 3px solid var(--rule); border-top-color: var(--accent); animation: vspin 1s linear infinite; }
+    .v-page canvas { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; }
+    .v-page .v-num { position: absolute; right: 10px; bottom: 8px; background: rgba(10,10,12,.7); color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+    .v-state { max-width: 640px; margin: 80px auto; text-align: center; color: var(--soft); padding: 0 20px; }
+    .v-state h1 { color: var(--strong); font-size: 24px; margin: 0 0 10px; }
+    .v-spinner { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--rule); border-top-color: var(--accent); margin: 0 auto 16px; animation: vspin 1s linear infinite; }
+    @keyframes vspin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .v-spinner, .v-page:not(.ready)::after { animation: none; } }
+    @media (max-width: 560px) { .v-pages { padding: 16px 8px 60px; gap: 12px; } .v-back span { display: none; } }
+  </style>
+</head>
+<body class="viewer">
+  <header class="v-bar">
+    <div class="wrap">
+      <a class="v-back" id="vBack" href="index.html#projects">←<span> Back to project</span></a>
+      <div class="v-title"><b id="vTitle">Document</b><span id="vMeta"></span></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="v-state" id="vState"><div class="v-spinner" aria-hidden="true"></div><p>Loading document…</p></div>
+    <div class="v-pages" id="vPages" aria-label="Document pages"></div>
+  </main>
+
+  <script src="assets/vendor/pdfjs/pdf.min.js"></script>
+  <script>
+  (() => {
+    "use strict";
+    const q = new URLSearchParams(location.search);
+    // Only documents hosted on this site, and only back-links within it.
+    const doc = q.get("doc") || "";
+    const okDoc = /^assets\/docs\/[\w\/.-]+\.pdf$/.test(doc) && !doc.includes("..");
+    const back = q.get("back") || "";
+    const okBack = /^(index\.html(#[\w-]+)?|case-studies\/[\w-]+\.html(#[\w-]+)?)$/.test(back);
+    const title = (q.get("title") || "Document").slice(0, 140);
+
+    const $ = (s) => document.querySelector(s);
+    $("#vTitle").textContent = title;
+    document.title = title + " · Aditi Attavar";
+    if (okBack) $("#vBack").href = back;
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") location.href = $("#vBack").href; });
+
+    const state = (h, p) => { $("#vState").innerHTML = (h ? `<h1>${h}</h1>` : "") + `<p>${p}</p>`; };
+    if (!okDoc) { state("Document not found", "This link doesn't point to a document on this site."); return; }
+    if (!window.pdfjsLib) { state("Viewer unavailable", "The document viewer couldn't load. Please check your connection and try again."); return; }
+
+    const LIB = "assets/vendor/pdfjs/"; // PDF.js 3.11.174, hosted with the site
+    pdfjsLib.GlobalWorkerOptions.workerSrc = LIB + "pdf.worker.min.js";
+
+    pdfjsLib.getDocument({ url: doc, standardFontDataUrl: LIB + "standard_fonts/" })
+      .promise.then(async (pdf) => {
+        $("#vState").remove();
+        $("#vMeta").textContent = pdf.numPages + (pdf.numPages === 1 ? " page" : " pages");
+        const holder = $("#vPages");
+        const first = await pdf.getPage(1);
+        const v1 = first.getViewport({ scale: 1 });
+        const pages = [];
+        for (let n = 1; n <= pdf.numPages; n++) {
+          const box = document.createElement("div");
+          box.className = "v-page";
+          box.style.aspectRatio = `${v1.width} / ${v1.height}`; // corrected when the page renders
+          box.dataset.n = n;
+          box.innerHTML = `<span class="v-num">${n} / ${pdf.numPages}</span>`;
+          box.addEventListener("contextmenu", (e) => e.preventDefault());
+          holder.appendChild(box);
+          pages.push(box);
+        }
+        const done = new Set();
+        const render = async (box) => {
+          const n = +box.dataset.n;
+          if (done.has(n)) return;
+          done.add(n);
+          const page = await pdf.getPage(n);
+          const base = page.getViewport({ scale: 1 });
+          box.style.aspectRatio = `${base.width} / ${base.height}`;
+          const ratio = Math.min(window.devicePixelRatio || 1, 2);
+          const scale = (box.clientWidth / base.width) * ratio;
+          const vp = page.getViewport({ scale });
+          const c = document.createElement("canvas");
+          c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+          c.setAttribute("role", "img");
+          c.setAttribute("aria-label", `${title}, page ${n}`);
+          box.prepend(c);
+          await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+          box.classList.add("ready");
+        };
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => { if (en.isIntersecting) { render(en.target); io.unobserve(en.target); } });
+        }, { rootMargin: "800px 0px" });
+        pages.forEach((b) => io.observe(b));
+      })
+      .catch(() => state("Couldn't open this document", "Please go back and try again."));
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where LA&#x27;s Construction Money Goes · Aditi Attavar</title>
+  <meta name="claude:search" content="A data analytics project page in a personal portfolio: Where LA&#x27;s Construction Money Goes. Readers see the business question, key figures, approach, findings with charts, and links to the code. Black background with magenta accents.">
+  <meta name="description" content="The ZIP codes with the most building permits aren&#x27;t where Los Angeles spends the most on construction. 177,704 permits, read in counts and in dollars.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/case-study.css">
+</head>
+<body class="dp">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../index.html">Aditi Attavar</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="cs-back" href="data-analytics.html">← Business Intelligence &amp; Data Analytics</a>
+        <div class="cs-hero-grid">
+          <div>
+            <p class="cs-kicker">Urban Development · Business Intelligence</p>
+            <h1>Where LA&#x27;s Construction Money Goes</h1>
+            <p class="cs-dek">The ZIP codes with the most building permits aren&#x27;t where Los Angeles spends the most on construction. 177,704 permits, read in counts and in dollars.</p>
+            
+          </div>
+          <figure class="cs-hero-img chart-hero" style="aspect-ratio:16/10"><img src="../assets/img/projects/la-permits.jpg" alt="Dashboard map of building permit locations across Los Angeles" style="object-fit:cover"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs tint">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <p class="num">Overview</p>
+          <h2>Following $22.93B of permits across Los Angeles.</h2>
+          <p>Permit counts and permit dollars tell different stories. I analyzed every LA building permit from January 2020 to May 2023 to see where construction activity and investment really concentrate, what kind of work it is, and who does it.</p>
+        </div>
+        <div class="cs-stats"><div><b>177,704</b><span>permits, Jan 2020 – May 2023</span></div><div><b>$22.93B</b><span>in total project valuation</span></div><div><b>$20K</b><span>median project, against a $182K mean</span></div></div>
+      </div>
+    </section>
+
+    <section class="cs">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <h2>Five questions, in order</h2>
+          <ol class="step-list"><li>When: how did permits and valuation change year to year?</li><li>Where: which ZIP codes lead on permits, and which on dollars?</li><li>What: which types of work make up the permits?</li><li>How much: how is valuation distributed across projects?</li><li>Who: which contractors hold the most permits?</li></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs tint">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <h2>What the data showed</h2>
+          <ul class="verdict-list plain"><li>Permits rose 27% and valuation 18% from 2020 to 2022.</li><li>A third of permits are alterations or repairs; new buildings are only 7%.</li><li>Porter Ranch (91326) has the most permits, but Westchester (90045) has the most investment, at about $2.66B.</li><li>The 2.4% of permits over $500K carry a disproportionate share of the dollars.</li></ul>
+        </div>
+        <figure class="cs-photo chart"><img src="../assets/img/projects/details/la-zip.jpg" alt="Two bar charts comparing the top ZIP codes by permit count and by total valuation" loading="lazy"><figcaption>The busiest ZIP codes (left) and the highest-value ones (right) are different lists.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="cs">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <h2>The dashboard</h2>
+          <p>I built a Streamlit in Snowflake dashboard with filters for year, permit type, ZIP code and valuation, four KPI cards, a monthly trend, a permit map and a data explorer.</p>
+        </div>
+        <figure class="cs-photo chart"><img src="../assets/img/projects/details/la-dashboard.jpg" alt="Dashboard header with four KPI cards" loading="lazy"><figcaption>Dashboard KPIs in its default filtered view.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="cs tint">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <h2>Data caveats</h2>
+          <ul class="verdict-list plain"><li>2023 covers only January to May 19, so it isn&#x27;t comparable to full years.</li><li>23.4% of permits list no contractor (license number 0), which limits contractor-level conclusions.</li><li>The analysis is descriptive, not causal.</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs cs-end">
+      <div class="wrap">
+        <div class="cs-actions">
+          <a class="btn primary" href="https://github.com/AditiAttavar28/LA-Permit-Data-Analysis" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn" href="data-analytics.html">Back to the collection</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© <span id="year">2026</span> Aditi Attavar</span>
+      <span>Los Angeles, CA</span>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

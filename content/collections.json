@@ -1,0 +1,40 @@
+{
+  "marketing-analytics": {
+    "groups": [
+      {
+        "id": "research",
+        "title": "Research and analysis",
+        "note": "Studies where we gathered the evidence ourselves and analysed it."
+      },
+      {
+        "id": "strategy",
+        "title": "Strategy and case competitions",
+        "note": "Briefs from real organisations, answered with a strategy and pitched to industry judges."
+      }
+    ],
+    "moreTitle": "More marketing work"
+  },
+  "digital-platforms": {
+    "groups": [
+      {
+        "id": "study",
+        "title": "Studying platforms",
+        "note": "Three businesses, taken apart to see where value is created and where it's captured."
+      },
+      {
+        "id": "build",
+        "title": "Building one",
+        "note": "Our team's proposal for a new Spotify business model, built on the same questions."
+      }
+    ],
+    "moreTitle": "More platform work"
+  },
+  "ai-product": {
+    "groups": [],
+    "moreTitle": "More AI product work"
+  },
+  "data-analytics": {
+    "groups": [],
+    "moreTitle": "More analytics work"
+  }
+}

@@ -1,0 +1,791 @@
+[
+  {
+    "id": "data-analytics",
+    "show": true,
+    "collection": true,
+    "title": "Business Intelligence & Data Analytics",
+    "subtitle": "Cross-Industry Analytics, Visualisation & Decision-Making",
+    "category": "Data Analytics",
+    "type": "Collection",
+    "hook": "Different industries, the same habit: start with a business question, then find out what the data actually supports. Insurance risk, talent pricing, city construction and national income.",
+    "tags": [
+      "Predictive modelling",
+      "SQL",
+      "Dashboards",
+      "Statistical analysis"
+    ],
+    "cta": "Explore projects →",
+    "page": "case-studies/data-analytics.html",
+    "image": "assets/img/covers/data-analytics.jpg",
+    "imageFit": "cover",
+    "imageAlt": "Collage of project charts: an LA permit map, insurance loss charts by policy duration, an entertainer revenue Pareto chart and a CO2 versus GDP scatterplot"
+  },
+  {
+    "id": "marketing-analytics",
+    "show": true,
+    "collection": true,
+    "title": "Marketing Analytics",
+    "subtitle": "Consumer Research, Customer Insights & Strategy",
+    "category": "Marketing Analytics",
+    "type": "Collection",
+    "cta": "Explore projects →",
+    "page": "case-studies/marketing-analytics.html",
+    "hook": "Why do people trust a brand and still not buy? Which trade-offs will they accept? Interviews, surveys, experiments and conjoint analysis that turn consumer behaviour into business decisions.",
+    "tags": [
+      "Consumer research",
+      "Experimentation",
+      "Conjoint analysis",
+      "Consumer strategy"
+    ],
+    "image": "assets/img/covers/marketing-analytics.jpg",
+    "imageAlt": "Collage of a pink Dyson Airwrap, a rose-gold MacBook, and the IPSY, Sony Pictures, Sephora and Trader Joe's logos",
+    "imageFit": "cover",
+    "links": []
+  },
+  {
+    "id": "digital-platforms",
+    "show": true,
+    "collection": true,
+    "title": "Business Models for Digital Platforms",
+    "subtitle": "Platform Strategy, Digital Business Models & Innovation",
+    "category": "Product",
+    "type": "Collection",
+    "hook": "Where does the value in a platform really sit? I took apart Codecademy, Salesforce and IPSY, then our team used the same questions to design a new business model for Spotify.",
+    "tags": [
+      "Platform strategy",
+      "Business model design",
+      "Network effects",
+      "Monetization"
+    ],
+    "cta": "Explore projects →",
+    "page": "case-studies/digital-platforms.html",
+    "image": "assets/img/covers/digital-platforms.jpg",
+    "imageFit": "cover",
+    "imageAlt": "Collage of the Spotify Backstage app mockup beside Codecademy, Salesforce and IPSY name tiles"
+  },
+  {
+    "id": "ai-product",
+    "show": true,
+    "collection": true,
+    "title": "AI Product",
+    "subtitle": "Artificial Intelligence, Product Thinking & Innovation",
+    "category": "Product",
+    "type": "Collection",
+    "hook": "AI is most useful when it removes real friction for a specific person. Two products that start with the problem and the user, then ask where AI genuinely helps.",
+    "tags": [
+      "AI product design",
+      "User research",
+      "Human-in-the-loop design",
+      "Prototyping"
+    ],
+    "cta": "Explore projects →",
+    "page": "case-studies/ai-product.html",
+    "image": "assets/img/covers/ai-product.jpg",
+    "imageFit": "cover",
+    "imageAlt": "Illustrations of StockBridge (a stock list flowing into marketplace listings) and Clarity (scattered notifications becoming one prioritized list)"
+  },
+  {
+    "id": "macbook-conjoint",
+    "show": true,
+    "title": "Would Students Trade Performance for Price?",
+    "category": "Marketing Analytics",
+    "type": "Case Study",
+    "hub": "marketing-analytics",
+    "group": true,
+    "featured": true,
+    "metaLabel": "Conjoint Analysis · Pricing & Product Strategy",
+    "flag": "Decision case study",
+    "cta": "View case study",
+    "page": "case-studies/macbook-conjoint.html",
+    "hook": "Apple built a $599 MacBook for students. In our conjoint simulation it won under 5% of choices: a lower price couldn't make up for weaker performance.",
+    "tags": [
+      "Choice-based conjoint",
+      "Market simulation",
+      "Preference segmentation",
+      "Pricing strategy",
+      "Product line design"
+    ],
+    "image": "assets/img/covers/apple.jpg",
+    "imageAlt": "A rose-gold MacBook floating on a pale lavender background",
+    "imageFit": "cover",
+    "links": [
+      {
+        "label": "View Report",
+        "url": "assets/docs/macbook-conjoint-report.pdf",
+        "icon": "report",
+        "card": true,
+        "viewerTitle": "MacBook conjoint study: full report"
+      }
+    ],
+    "hubGroup": "research"
+  },
+  {
+    "id": "consumer-insights",
+    "show": true,
+    "title": "Why People Buy What They Buy",
+    "category": "Marketing Analytics",
+    "type": "Research collection",
+    "year": "2026",
+    "cta": "Explore the studies",
+    "page": "case-studies/consumer-insights.html",
+    "hook": "Four short studies on the gaps between what customers say, what they do, and what businesses should do next.",
+    "tags": [
+      "In-depth interviews",
+      "Focus groups",
+      "Segmentation",
+      "Customer journey",
+      "Loyalty"
+    ],
+    "image": "assets/img/covers/consumer-insights.jpg",
+    "imageAlt": "IPSY, Sony Pictures, Sephora and Trader Joe's logos",
+    "imageFit": "cover",
+    "links": [],
+    "hub": "marketing-analytics",
+    "subtitle": "IPSY · Sony Pictures · Sephora · Trader Joe's",
+    "previews": [
+      {
+        "image": "assets/img/covers/ipsy.jpg",
+        "label": "IPSY",
+        "note": "Retention"
+      },
+      {
+        "image": "assets/img/covers/sony.jpg",
+        "label": "Sony Pictures",
+        "note": "Segmentation"
+      },
+      {
+        "image": "assets/img/covers/sephora.jpg",
+        "label": "Sephora",
+        "note": "Customer journey"
+      },
+      {
+        "image": "assets/img/covers/traderjoes.jpg",
+        "label": "Trader Joe's",
+        "note": "Loyalty"
+      }
+    ],
+    "hubGroup": "research"
+  },
+  {
+    "id": "dyson-airwrap",
+    "show": true,
+    "title": "Is the Dyson Airwrap Worth $649.99?",
+    "category": "Marketing Analytics",
+    "type": "Case Study",
+    "year": "2026",
+    "cta": "View case study",
+    "hook": "Young consumers trust Dyson, yet only 18% would buy its $649.99 Airwrap. We ran our own interviews, survey and experiment to find out why.",
+    "tags": [
+      "Mixed-method research",
+      "Survey design",
+      "Factor analysis",
+      "Regression",
+      "Experimentation",
+      "Consumer strategy"
+    ],
+    "image": "assets/img/covers/dyson.jpg",
+    "imageAlt": "A pink Dyson Airwrap against design sketches",
+    "links": [
+      {
+        "label": "View Report",
+        "url": "assets/docs/dyson-airwrap-report.pdf",
+        "icon": "report",
+        "card": true,
+        "viewerTitle": "Dyson Airwrap: full report"
+      }
+    ],
+    "page": "case-studies/dyson-airwrap.html",
+    "imageFit": "cover",
+    "group": true,
+    "hub": "marketing-analytics",
+    "featured": true,
+    "metaLabel": "Consumer Insights · Mixed-Methods Research",
+    "flag": "Flagship case study",
+    "hubGroup": "research"
+  },
+  {
+    "id": "social-media-campaign",
+    "show": true,
+    "title": "The Case of the Missing Engagement",
+    "category": "Marketing Analytics",
+    "type": "Case Study",
+    "year": "2025",
+    "badge": "3rd place, case competition",
+    "hook": "Six years of USC's Instagram and X posts, one question: what makes people engage? The answer was people, and our people-first strategy placed 3rd.",
+    "tags": [
+      "Social media analytics",
+      "Sentiment analysis",
+      "Audience insights",
+      "Campaign strategy"
+    ],
+    "links": [
+      {
+        "label": "View Presentation",
+        "url": "assets/docs/social-media-case-competition-deck.pdf",
+        "card": true,
+        "icon": "report",
+        "viewerTitle": "The Case of the Missing Engagement: competition deck"
+      }
+    ],
+    "group": true,
+    "image": "assets/img/covers/social.jpg",
+    "imageAlt": "Aditi presenting to the judges at the MS in Marketing Case Competition",
+    "imageFit": "cover",
+    "subtitle": "Social Media Analytics & Campaign Strategy",
+    "metaLabel": "Marketing Analytics · Case Competition",
+    "page": "case-studies/social-media-campaign.html",
+    "cta": "View case study",
+    "hubImage": "assets/img/covers/social-deck.jpg",
+    "hubImageAlt": "Title slide of the team's deck: The Case of the Missing Engagement, MSMKT Case Competition 2025",
+    "hub": "marketing-analytics",
+    "hubGroup": "strategy"
+  },
+  {
+    "id": "ditch-it-red-cross",
+    "show": true,
+    "title": "Ditch It: Getting Gen Z to Act, Not Just Care",
+    "subtitle": "Campaign Strategy for the American Red Cross",
+    "category": "Marketing Analytics",
+    "type": "Case Study",
+    "year": "2026",
+    "group": true,
+    "metaLabel": "Marketing Strategy · Case Competition",
+    "badge": "3rd place, case competition",
+    "hook": "Gen Z knows the Red Cross but rarely donates. Our campaign turned habits they already have, from bad days to delivery fees, into easy ways to give.",
+    "tags": [
+      "Campaign strategy",
+      "Cause marketing",
+      "Brand partnerships",
+      "Gen Z marketing"
+    ],
+    "page": "case-studies/ditch-it-red-cross.html",
+    "cta": "View case study",
+    "image": "assets/img/covers/redcross.jpg",
+    "imageFit": "cover",
+    "imageAlt": "Title slide of the DITCH IT deck: USC × American Red Cross, Team SPAM",
+    "links": [
+      {
+        "label": "View Presentation",
+        "url": "assets/docs/ditch-it-red-cross-deck.pdf",
+        "card": true,
+        "icon": "report",
+        "viewerTitle": "DITCH IT: campaign deck"
+      }
+    ],
+    "hub": "marketing-analytics",
+    "hubGroup": "strategy"
+  },
+  {
+    "id": "platform-studies",
+    "show": true,
+    "title": "Three Platforms, One Question",
+    "subtitle": "Codecademy · Salesforce · IPSY",
+    "category": "Product",
+    "type": "Research collection",
+    "year": "2026",
+    "hook": "Where should a platform capture value without damaging what created it? Three short analyses of how digital businesses earn, grow and stay trusted.",
+    "tags": [
+      "Monetization strategy",
+      "Ecosystem strategy",
+      "Multi-sided platforms",
+      "VISOR framework"
+    ],
+    "cta": "Explore the cases",
+    "page": "case-studies/platform-studies.html",
+    "hub": "digital-platforms",
+    "hubGroup": "study",
+    "previews": [
+      {
+        "image": "assets/img/covers/codecademy.jpg",
+        "label": "Codecademy",
+        "note": "Monetization"
+      },
+      {
+        "image": "assets/img/covers/salesforce.jpg",
+        "label": "Salesforce",
+        "note": "AI agent ecosystem"
+      },
+      {
+        "image": "assets/img/covers/ipsy.jpg",
+        "label": "IPSY",
+        "note": "Multi-sided platform"
+      }
+    ],
+    "image": "assets/img/covers/codecademy.jpg",
+    "imageFit": "cover"
+  },
+  {
+    "id": "spotify-backstage",
+    "show": true,
+    "title": "Spotify Backstage: Selling Relationships, Not Just Access",
+    "category": "Product",
+    "type": "Case Study",
+    "year": "2026",
+    "group": true,
+    "metaLabel": "Platform Business Model Innovation",
+    "flag": "Final team project",
+    "hook": "Spotify knows who its superfans are, but fandom lives on Instagram, Discord and Patreon. We proposed a membership and fan platform inside Spotify, built on listening data.",
+    "tags": [
+      "Business model innovation",
+      "Multi-sided platforms",
+      "Monetization",
+      "Platform governance",
+      "Go-to-market"
+    ],
+    "cta": "View case study",
+    "page": "case-studies/spotify-backstage.html",
+    "hub": "digital-platforms",
+    "hubGroup": "build",
+    "featured": true,
+    "image": "assets/img/covers/spotify-backstage.jpg",
+    "imageFit": "cover",
+    "imageAlt": "Illustrative mockup of Spotify Backstage: a player inviting a top fan in, and an artist membership page with Fan Status and rewards",
+    "links": [
+      {
+        "label": "View Presentation",
+        "url": "assets/docs/spotify-backstage-proposal.pdf",
+        "card": true,
+        "icon": "report",
+        "viewerTitle": "Spotify Backstage: proposal deck"
+      }
+    ]
+  },
+  {
+    "id": "stockbridge",
+    "show": true,
+    "title": "StockBridge",
+    "category": "Product",
+    "type": "Project",
+    "year": "2026",
+    "badge": "3rd place, AI Product Showdown",
+    "hook": "Resellers retype messy brand stock lists into Amazon, Walmart and eBay every week. We built an AI agent to do the matching, and made sure a person still approves every change.",
+    "tags": [
+      "Claude",
+      "AI agents",
+      "Workflow automation",
+      "Human-in-the-loop design"
+    ],
+    "links": [],
+    "detail": {
+      "headline": "An AI agent for inventory, with a human holding the final say.",
+      "team": "I led the build.",
+      "overview": "Distributors receive stock updates from brands as unstructured lists, then update the same products across several marketplaces by hand. StockBridge automates that workflow end to end, from reading the list to preparing listing changes.",
+      "stats": [
+        {
+          "value": "3rd",
+          "label": "place, USC Marshall AI Product Showdown"
+        },
+        {
+          "value": "3",
+          "label": "marketplaces updated from one stock list"
+        },
+        {
+          "value": "~50%",
+          "label": "projected cut in weekly manual effort"
+        }
+      ],
+      "sections": [
+        {
+          "title": "The problem",
+          "text": "Every brand formats its stock list differently, and every marketplace needs its own update. The work is repetitive, slow and easy to get wrong at scale."
+        },
+        {
+          "title": "What we built",
+          "text": "An agent built with Claude that matches unstructured stock lists to the seller's products and prepares listing updates for Amazon, Walmart and eBay."
+        },
+        {
+          "title": "The product decision that mattered",
+          "text": "Nothing goes live without the seller's sign-off on each change. Automation handles the volume; a person catches the one bad match before it spreads across hundreds of listings."
+        }
+      ]
+    },
+    "group": true,
+    "image": "assets/img/insights/stockbridge.svg",
+    "imageAlt": "Illustration of a stock list flowing through an agent into marketplace listings, each with an approval dot",
+    "imageFit": "cover",
+    "hub": "ai-product",
+    "featured": true,
+    "page": "case-studies/stockbridge.html",
+    "cta": "View project"
+  },
+  {
+    "id": "clarity",
+    "show": true,
+    "title": "Clarity, an AI Productivity Assistant",
+    "category": "Product",
+    "type": "Case Study",
+    "year": "2024",
+    "badge": "Semi-finalist of 36 teams",
+    "hook": "When every app says 'urgent', nothing is. More than 50 user interviews shaped a prototype that turns scattered updates into one prioritized list.",
+    "tags": [
+      "Figma",
+      "User research",
+      "Product requirements",
+      "AI product design"
+    ],
+    "repo": "AditiAttavar28/AI_Workflow_Automation_Clarity",
+    "demo": "https://www.figma.com/make/U5UEMWnrS4piR6Nuujgizk/Clarity-App?node-id=0-1&t=dHBosWcq8cCtWlSO-1",
+    "links": [],
+    "detail": {
+      "headline": "Designing for scarce attention.",
+      "team": "I led the team of six and defined the product requirements.",
+      "overview": "Students balancing classes and recruiting lose track of what matters across email, LinkedIn and school portals. Clarity is a concept for one assistant that summarizes and prioritizes all of it.",
+      "stats": [
+        {
+          "value": "50+",
+          "label": "user interviews"
+        },
+        {
+          "value": "80%",
+          "label": "projected pilot sign-up rate"
+        },
+        {
+          "value": "Semi-finalist",
+          "label": "among 36 teams worldwide"
+        }
+      ],
+      "sections": [
+        {
+          "title": "What we designed",
+          "points": [
+            "AI Summary: condenses updates from email, LinkedIn and academic portals into short, actionable notes.",
+            "Smart To-Do List: reprioritizes tasks around deadlines and recruiting activity.",
+            "Contextual Chatbot: answers questions and sets reminders based on what the user is working on."
+          ]
+        },
+        {
+          "title": "My role",
+          "text": "I led the team, turned the interview findings into the product requirements document, and defined the success metrics and feature scope."
+        }
+      ]
+    },
+    "group": true,
+    "image": "assets/img/insights/clarity.svg",
+    "imageAlt": "Illustration of scattered notifications becoming a prioritized list on a phone",
+    "imageFit": "cover",
+    "hub": "ai-product",
+    "featured": true,
+    "page": "case-studies/clarity.html",
+    "cta": "View case study"
+  },
+  {
+    "id": "insurance-loss-analytics",
+    "show": true,
+    "title": "Insurance Loss Analytics",
+    "category": "Data Analytics",
+    "type": "Project",
+    "year": "2026",
+    "badge": "1st place, MSBA Showcase",
+    "hook": "Does your car predict your next insurance claim, or does your loyalty? Across 39,928 policies, how long someone had stayed with their insurer mattered more than anything about their vehicle.",
+    "tags": [
+      "Python",
+      "XGBoost",
+      "LightGBM",
+      "Tweedie GLM",
+      "Stacking ensemble",
+      "SHAP"
+    ],
+    "image": "assets/img/projects/insurance.jpg",
+    "imageAlt": "Charts showing loss cost and claim rate falling as policy duration increases",
+    "repo": "AditiAttavar28/Insurance-Loss-Analytics",
+    "links": [
+      {
+        "label": "View Report",
+        "url": "assets/docs/insurance-loss-report.pdf",
+        "icon": "report",
+        "viewerTitle": "Insurance Loss Analytics: final report"
+      }
+    ],
+    "detail": {
+      "headline": "Predicting claims so an insurer can price risk fairly.",
+      "team": "I worked on data cleaning, analysis and modeling.",
+      "overview": "Insurers that misprice premiums overcharge safe drivers, who leave, and undercharge risky ones, who stay. We built models to predict whether each policy would claim and how much it would cost, then translated them into pricing and retention advice.",
+      "stats": [
+        {
+          "value": "0.70 → 0.79",
+          "label": "ROC-AUC for claim prediction, on held-out data"
+        },
+        {
+          "value": "22.4% vs 3.3%",
+          "label": "claim rate: first-year vs 10+ year policies"
+        },
+        {
+          "value": "39,928",
+          "label": "policies in the training data"
+        }
+      ],
+      "sections": [
+        {
+          "title": "The challenge",
+          "text": "Claim costs were zero for 89% of policies and extremely skewed for the rest. Ordinary regression handles that shape badly, and accuracy alone hides how rare claims are."
+        },
+        {
+          "title": "How we approached it",
+          "steps": [
+            "Cleaned the data: dropped 453 corrupt rows and filled missing fuel types in the test set with a Random Forest classifier.",
+            "Set a Tweedie GLM baseline, a model built for zero-heavy, long-tailed costs.",
+            "Compared XGBoost and LightGBM with Tweedie loss, then stacked them with a Random Forest under a Ridge meta-model.",
+            "Trained an XGBoost classifier for claim likelihood, weighting the rare claim class and tuning with cross-validation.",
+            "Explained the models with SHAP and grouped customers into four K-means segments."
+          ]
+        },
+        {
+          "title": "What we found",
+          "points": [
+            "Policy tenure was the strongest signal in all three models. Behavior and contract history outranked horsepower, weight and fuel type.",
+            "Cancellation history formed a U-shape: customers with a few past cancellations claimed least (5.5–6.1%), while those with none claimed at 13.1%.",
+            "The $0–200 and $400–600 premium bands had the highest losses relative to premium, making them the first candidates for a pricing review."
+          ]
+        },
+        {
+          "image": "assets/img/projects/details/insurance-shap.jpg",
+          "imageAlt": "SHAP feature importance chart with policy duration as the top feature",
+          "caption": "Policy duration dominates the loss-cost model's SHAP importance."
+        }
+      ],
+      "more": [
+        {
+          "title": "Model results in detail",
+          "points": [
+            "Claim cost: the stacking ensemble cut validation MSE by 2.4% against the GLM baseline (LC 324,175 → 316,465).",
+            "A two-stage model (predict a claim, then its cost) did 13–19% worse, because first-stage errors carried through, so we rejected it.",
+            "The claim threshold was set to 0.71 so the predicted claim rate (11.01%) matched the historical 11.23%.",
+            "Limits: the validation split was random rather than time-based, and segment findings are associations, not causes."
+          ]
+        }
+      ]
+    },
+    "group": true,
+    "hub": "data-analytics",
+    "featured": true,
+    "metaLabel": "Insurance & Risk Analytics",
+    "page": "case-studies/insurance-loss-analytics.html",
+    "cta": "View project"
+  },
+  {
+    "id": "tuneworks",
+    "show": true,
+    "title": "TuneWorks Pricing and Customer Analysis",
+    "category": "Data Analytics",
+    "type": "Case Study",
+    "hook": "An entertainment agency was charging some talent segments about 280% more than others. Its own booking database showed where the pricing stopped making sense.",
+    "tags": [
+      "SQL",
+      "Tableau",
+      "Excel",
+      "Python"
+    ],
+    "image": "assets/img/projects/tuneworks.jpg",
+    "imageAlt": "Pareto chart of revenue by entertainer with a cumulative percentage line",
+    "repo": "AditiAttavar28/SQL_Databases_For_Business_Analytics",
+    "links": [],
+    "detail": {
+      "headline": "Reading an agency's bookings like a consultant.",
+      "overview": "TuneWorks manages entertainers, agents and client bookings, and had never used its relational database to test its pricing or marketing. Acting as consultants, I explored the data with SQL and turned it into pricing and targeting recommendations.",
+      "stats": [
+        {
+          "value": "~280%",
+          "label": "pricing gap across talent segments"
+        },
+        {
+          "value": "Top 20%",
+          "label": "of clients identified as high-demand"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Business question",
+          "text": "Is TuneWorks pricing its talent consistently, and which clients should marketing focus on?"
+        },
+        {
+          "title": "Approach",
+          "points": [
+            "Built a data dictionary of the tables, columns and relationships.",
+            "Ran SQL exploratory analysis across entertainers, agents, customers and engagements.",
+            "Visualized the results in Python and an interactive Tableau dashboard.",
+            "Compared my independent analysis with a ChatGPT-assisted version of the same work."
+          ]
+        },
+        {
+          "title": "Key findings",
+          "points": [
+            "Pricing varied by roughly 280% across talent segments, which became the basis for pricing recommendations.",
+            "The top 20% of high-demand clients were identified for targeted marketing and pricing."
+          ]
+        },
+        {
+          "image": "assets/img/projects/details/tuneworks-agents.jpg",
+          "imageAlt": "Stacked bar chart of total sales by agent split into top client and other clients",
+          "caption": "How much of each agent's revenue depends on a single top client."
+        }
+      ]
+    },
+    "hub": "data-analytics",
+    "featured": true,
+    "metaLabel": "Pricing & Customer Analytics",
+    "page": "case-studies/tuneworks.html",
+    "cta": "View case study"
+  },
+  {
+    "id": "la-permits",
+    "show": true,
+    "title": "Where LA's Construction Money Goes",
+    "category": "Data Analytics",
+    "type": "Project",
+    "hook": "The ZIP codes with the most building permits aren't where Los Angeles spends the most on construction. 177,704 permits, read in counts and in dollars.",
+    "tags": [
+      "Snowflake",
+      "Snowpark",
+      "Python",
+      "pandas",
+      "Streamlit"
+    ],
+    "image": "assets/img/projects/la-permits.jpg",
+    "imageAlt": "Dashboard map of building permit locations across Los Angeles",
+    "repo": "AditiAttavar28/LA-Permit-Data-Analysis",
+    "links": [],
+    "detail": {
+      "headline": "Following $22.93B of permits across Los Angeles.",
+      "overview": "Permit counts and permit dollars tell different stories. I analyzed every LA building permit from January 2020 to May 2023 to see where construction activity and investment really concentrate, what kind of work it is, and who does it.",
+      "stats": [
+        {
+          "value": "177,704",
+          "label": "permits, Jan 2020 – May 2023"
+        },
+        {
+          "value": "$22.93B",
+          "label": "in total project valuation"
+        },
+        {
+          "value": "$20K",
+          "label": "median project, against a $182K mean"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Five questions, in order",
+          "steps": [
+            "When: how did permits and valuation change year to year?",
+            "Where: which ZIP codes lead on permits, and which on dollars?",
+            "What: which types of work make up the permits?",
+            "How much: how is valuation distributed across projects?",
+            "Who: which contractors hold the most permits?"
+          ]
+        },
+        {
+          "title": "What the data showed",
+          "points": [
+            "Permits rose 27% and valuation 18% from 2020 to 2022.",
+            "A third of permits are alterations or repairs; new buildings are only 7%.",
+            "Porter Ranch (91326) has the most permits, but Westchester (90045) has the most investment, at about $2.66B.",
+            "The 2.4% of permits over $500K carry a disproportionate share of the dollars."
+          ]
+        },
+        {
+          "image": "assets/img/projects/details/la-zip.jpg",
+          "imageAlt": "Two bar charts comparing the top ZIP codes by permit count and by total valuation",
+          "caption": "The busiest ZIP codes (left) and the highest-value ones (right) are different lists."
+        },
+        {
+          "title": "The dashboard",
+          "text": "I built a Streamlit in Snowflake dashboard with filters for year, permit type, ZIP code and valuation, four KPI cards, a monthly trend, a permit map and a data explorer.",
+          "image": "assets/img/projects/details/la-dashboard.jpg",
+          "imageAlt": "Dashboard header with four KPI cards",
+          "caption": "Dashboard KPIs in its default filtered view."
+        }
+      ],
+      "more": [
+        {
+          "title": "Data caveats",
+          "points": [
+            "2023 covers only January to May 19, so it isn't comparable to full years.",
+            "23.4% of permits list no contractor (license number 0), which limits contractor-level conclusions.",
+            "The analysis is descriptive, not causal."
+          ]
+        }
+      ]
+    },
+    "hub": "data-analytics",
+    "featured": true,
+    "metaLabel": "Urban Development · Business Intelligence",
+    "page": "case-studies/la-permits.html",
+    "cta": "View project"
+  },
+  {
+    "id": "co2-gdp",
+    "show": true,
+    "title": "CO₂ Emissions and GDP Per Capita",
+    "category": "Data Analytics",
+    "type": "Project",
+    "hook": "Richer countries emit more, but how strong is that link once you account for birth rates, poverty and renewables? A regression across 70 countries, and an honest look at where it breaks down.",
+    "tags": [
+      "Python",
+      "statsmodels",
+      "scikit-learn",
+      "Regression",
+      "Tableau"
+    ],
+    "image": "assets/img/projects/co2-gdp.jpg",
+    "imageAlt": "Scatterplot of CO2 emissions per capita against GDP per capita",
+    "repo": "AditiAttavar28/CO2-GDP-Regression-Analysis",
+    "links": [],
+    "detail": {
+      "headline": "How emissions and social indicators move with national income.",
+      "team": "I worked on the data, the regression and the Tableau visuals.",
+      "overview": "We sourced country-level data from Our World in Data and asked how strongly CO₂ emissions, birth rate, renewable energy share and extreme poverty are associated with GDP per capita.",
+      "stats": [
+        {
+          "value": "1,308",
+          "label": "country-year observations, 1990–2023"
+        },
+        {
+          "value": "70",
+          "label": "countries"
+        },
+        {
+          "value": "R² ≈ 0.58",
+          "label": "share of variation in GDP per capita explained"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Approach",
+          "steps": [
+            "Joined separate indicator series on country and year into one dataset.",
+            "Explored each indicator against GDP per capita in Tableau.",
+            "Fit a multiple regression in Python with standardized predictors, so their effects can be compared.",
+            "Checked residuals, constant variance, multicollinearity and influential points."
+          ]
+        },
+        {
+          "title": "Findings",
+          "points": [
+            "CO₂ per capita had the strongest positive association with GDP per capita of the five predictors.",
+            "Year and renewable share were positively associated; birth rate and extreme poverty negatively.",
+            "Errors widen at higher incomes, which is where a simple linear model stops being adequate."
+          ]
+        },
+        {
+          "image": "assets/img/projects/details/co2-coefficients.jpg",
+          "imageAlt": "Bar chart of standardized regression coefficients",
+          "caption": "Standardized coefficients: relative size and direction of each association."
+        }
+      ],
+      "more": [
+        {
+          "title": "How to read the result",
+          "points": [
+            "These are associations, not causal effects. Wealthier economies use more energy, so the link plausibly runs both ways.",
+            "Pooled OLS ignores country-specific differences, so the reported precision is likely overstated."
+          ]
+        }
+      ]
+    },
+    "group": true,
+    "hub": "data-analytics",
+    "featured": true,
+    "metaLabel": "Environment & Economics · Statistical Modelling",
+    "page": "case-studies/co2-gdp.html",
+    "cta": "View project"
+  }
+]

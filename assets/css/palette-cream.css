@@ -1,0 +1,43 @@
+/* =========================================================
+   BACKUP PALETTE: the original cream / pink / sage version.
+   Load this AFTER style.css to switch the whole site back:
+   <link rel="stylesheet" href="assets/css/palette-cream.css">
+   ========================================================= */
+:root {
+  color-scheme: light;
+  --bg: #f5f5dc;
+  --card: #fffef6;
+  --surface: #e4f0dc;
+  --band: #e4f0dc;
+  --panel: #e4f0dc;
+  --hover: #e4f0dc;
+  --accent: #ec4899;
+  --accent-ink: #be1e6e;
+  --accent-hover: #be1e6e;
+  --accent-soft: #fbe3ef;
+  --on-accent: #ffffff;
+  --heading: #285d34;
+  --strong: #285d34;
+  --on-strong: #ffffff;
+  --ink: #23302a;
+  --soft: #55665b;
+  --muted: #a3d5a3;
+  --rule: #dcdcc4;
+  --outline: #285d34;
+  --nav: #285d34;
+  --header-bg: rgba(245, 245, 220, .94);
+  --header-line: rgba(236, 72, 153, .2);
+  --backdrop: rgba(35, 48, 42, .55);
+  --frame: #285d34;
+  --frame-offset: #a3d5a3;
+  --logo-bg: #ffffff;
+  --chart-bg: #ffffff;
+  --photo-bg: #efe9e1;
+  --tag-bg: #e4f0dc;
+  --tag-ink: #285d34;
+  --track: #fffef6;
+  --bar: #a3d5a3;
+  --bar-base: #dcdcc4;
+  --quote-line: #a3d5a3;
+  --callout-accent: #ffc4df;
+}

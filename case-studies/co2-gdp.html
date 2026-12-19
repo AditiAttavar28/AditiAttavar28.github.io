@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CO₂ Emissions and GDP Per Capita · Aditi Attavar</title>
+  <meta name="claude:search" content="A data analytics project page in a personal portfolio: CO₂ Emissions and GDP Per Capita. Readers see the business question, key figures, approach, findings with charts, and links to the code. Black background with magenta accents.">
+  <meta name="description" content="Richer countries emit more, but how strong is that link once you account for birth rates, poverty and renewables? A regression across 70 countries, and an honest look at where it breaks down.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/case-study.css">
+</head>
+<body class="dp">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../index.html">Aditi Attavar</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="cs-back" href="data-analytics.html">← Business Intelligence &amp; Data Analytics</a>
+        <div class="cs-hero-grid">
+          <div>
+            <p class="cs-kicker">Environment &amp; Economics · Statistical Modelling</p>
+            <h1>CO₂ Emissions and GDP Per Capita</h1>
+            <p class="cs-dek">Richer countries emit more, but how strong is that link once you account for birth rates, poverty and renewables? A regression across 70 countries, and an honest look at where it breaks down.</p>
+            <p class="cs-meta">Group project</p>
+          </div>
+          <figure class="cs-hero-img chart-hero" style="aspect-ratio:16/10"><img src="../assets/img/projects/co2-gdp.jpg" alt="Scatterplot of CO2 emissions per capita against GDP per capita" style="object-fit:contain"></figure>
+        </div>
+        <p class="my-contribution"><strong>My contribution:</strong> I worked on the data, the regression and the Tableau visuals.</p>
+      </div>
+    </section>
+
+    <section class="cs tint">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <p class="num">Overview</p>
+          <h2>How emissions and social indicators move with national income.</h2>
+          <p>We sourced country-level data from Our World in Data and asked how strongly CO₂ emissions, birth rate, renewable energy share and extreme poverty are associated with GDP per capita.</p>
+        </div>
+        <div class="cs-stats"><div><b>1,308</b><span>country-year observations, 1990–2023</span></div><div><b>70</b><span>countries</span></div><div><b>R² ≈ 0.58</b><span>share of variation in GDP per capita explained</span></div></div>
+      </div>
+    </section>
+
+    <section class="cs">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <h2>Approach</h2>
+          <ol class="step-list"><li>Joined separate indicator series on country and year into one dataset.</li><li>Explored each indicator against GDP per capita in Tableau.</li><li>Fit a multiple regression in Python with standardized predictors, so their effects can be compared.</li><li>Checked residuals, constant variance, multicollinearity and influential points.</li></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs tint">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <h2>Findings</h2>
+          <ul class="verdict-list plain"><li>CO₂ per capita had the strongest positive association with GDP per capita of the five predictors.</li><li>Year and renewable share were positively associated; birth rate and extreme poverty negatively.</li><li>Errors widen at higher incomes, which is where a simple linear model stops being adequate.</li></ul>
+        </div>
+        <figure class="cs-photo chart"><img src="../assets/img/projects/details/co2-coefficients.jpg" alt="Bar chart of standardized regression coefficients" loading="lazy"><figcaption>Standardized coefficients: relative size and direction of each association.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="cs">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <h2>How to read the result</h2>
+          <ul class="verdict-list plain"><li>These are associations, not causal effects. Wealthier economies use more energy, so the link plausibly runs both ways.</li><li>Pooled OLS ignores country-specific differences, so the reported precision is likely overstated.</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs cs-end tint">
+      <div class="wrap">
+        <div class="cs-actions">
+          <a class="btn primary" href="https://github.com/AditiAttavar28/CO2-GDP-Regression-Analysis" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn" href="data-analytics.html">Back to the collection</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© <span id="year">2026</span> Aditi Attavar</span>
+      <span>Los Angeles, CA</span>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

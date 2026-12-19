@@ -1,0 +1,20 @@
+# Runs on every push and pull request. If a JSON file in /content has a
+# typo (missing comma, stray quote), this fails with a red X on GitHub so
+# you notice before visitors see a broken page. It does not deploy
+# anything: GitHub Pages already redeploys the site on every push.
+name: Check content
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate content files
+        run: node scripts/check-content.mjs

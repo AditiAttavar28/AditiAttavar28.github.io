@@ -1,0 +1,40 @@
+---
+description: Visual design rules for Aditi's portfolio. Apply to any change in HTML, CSS or JS.
+globs: ["index.html", "assets/**/*.css", "assets/**/*.js"]
+alwaysApply: true
+---
+
+# Portfolio design system
+
+The site uses a black, charcoal and magenta identity with Poppins and a clean, sectioned structure. Keep every change inside this system.
+
+## Palette (black and magenta; tokens in the PALETTE block at the bottom of `assets/css/style.css`)
+- Never hard-code a colour; use the tokens. The original cream/pink/sage palette is kept in `assets/css/palette-cream.css` and switches the whole site back when loaded after style.css
+- `--bg` near-black page, `--card` / `--panel` / `--surface` / `--band` charcoal layers for separation
+- `--accent` magenta (#e0218a): the name, section headings (`--heading`), nav underline, buttons, badges, key highlights. `--accent-ink` for small magenta text
+- `--strong` near-white for card titles, company names and key numbers; `--ink` / `--soft` for body and secondary text
+- Magenta is used sparingly: never more than one magenta element competing per block, no magenta body text
+- Charts keep a light panel (`--chart-bg`) so they stay readable; photos sit in a light frame with a magenta offset block
+- Font: Poppins only (400 body, 500–600 UI, 700 for the name and headings)
+
+## Signatures to preserve
+- Nav: magenta bold name on the left, light grey bold links, a 3px rounded magenta underline on hover/active. Items: About, Projects, Experience, Contact
+- Hero: name on one line on desktop in magenta; tagline and two-line degree centred under it; no buttons
+- Photos: 6px frame (`--frame`) with an offset block (`--frame-offset`) behind (`.photo-frame`)
+- Experience: one card per company, stacked vertically on the charcoal band, logo on the left, multiple roles shown as a progression line
+- Projects: equal-size cards in an auto-fill grid; no featured or oversized cards
+- Contact: one full-width strip of tiles divided by hairlines
+
+## Don't
+- No gradients (except the mobile nav's fade edge), glows, heavy shadows or neon
+- No neon or glow effects; magenta is an accent, not a background (except a project `cover`)
+- No scroll-triggered section animations or parallax. Motion only responds to user actions and stays under 0.3s
+- No emoji icons, no all-caps labels, no numbered markers unless the content is a real sequence (`steps`)
+- No Skills section: skills are tags on projects
+- Don't add sections just to fill space
+
+## Quality floor
+- Visible focus, 40–44px tap targets, alt text on every image, `prefers-reduced-motion` respected
+- Check at 390px, 820px and 1280px; nothing may scroll sideways
+
+- Projects section: no filters. The home grid shows collection cards only (2×2 on desktop, one column under 760px). Every project lives inside a collection via `hub`.

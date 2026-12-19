@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StockBridge · Aditi Attavar</title>
+  <meta name="claude:search" content="A short product case study page about StockBridge, an AI agent that turns unstructured brand stock lists into marketplace listing updates with a human approving every change. Readers see the problem, what was built, the key product decision and an award note. Black background with magenta accents.">
+  <meta name="description" content="StockBridge: an AI agent that matches messy stock lists to listings on Amazon, Walmart and eBay, with a person approving every change.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/case-study.css">
+</head>
+<body class="dp">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../index.html">Aditi Attavar</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="cs-back" href="ai-product.html">← AI Product</a>
+        <div class="cs-hero-grid">
+          <div>
+            <p class="award-chip">3rd place · USC Marshall AI Product Showdown</p>
+            <h1>An AI agent for inventory, with a human holding the final say</h1>
+            <p class="cs-dek">Resellers retype messy brand stock lists into Amazon, Walmart and eBay every week. StockBridge does the matching, and a person still approves every change.</p>
+            <p class="cs-meta">Group project · USC Marshall AI Product Showdown · 2026</p>
+          </div>
+          <figure class="cs-hero-img" style="aspect-ratio:16/10">
+            <img src="../assets/img/insights/stockbridge.svg" alt="Illustration of a stock list flowing through an agent into marketplace listings, each with an approval dot" width="1280" height="800">
+          </figure>
+        </div>
+        <p class="my-contribution"><strong>My contribution:</strong> I led the build.</p>
+      </div>
+    </section>
+
+    <section class="cs tint">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <p class="num">The problem</p>
+          <h2>Every brand formats its list differently. Every marketplace needs its own update.</h2>
+          <p>Distributors receive stock updates from brands as unstructured lists, then update the same products across several marketplaces by hand. The work is repetitive, slow and easy to get wrong at scale.</p>
+        </div>
+        <div class="cs-stats">
+          <div><b>3</b><span>marketplaces updated from one stock list</span></div>
+          <div><b>~50%</b><span>projected cut in weekly manual effort</span></div>
+          <div><b>3rd</b><span>place, USC Marshall AI Product Showdown</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <p class="num">What we built</p>
+          <h2>From a messy list to ready-to-approve listing changes</h2>
+          <p>An agent built with Claude matches unstructured stock lists to the seller's products and prepares listing updates for Amazon, Walmart and eBay, automating the workflow from reading the list to preparing the changes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs tint cs-end">
+      <div class="wrap">
+        <div class="cs-narrow" style="margin-inline:auto">
+          <p class="num">The product decision that mattered</p>
+          <h2>Automate the volume, not the judgement</h2>
+          <p>Nothing goes live without the seller's sign-off on each change. Automation handles the volume; a person catches the one bad match before it spreads across hundreds of listings.</p>
+          <p class="note">The effort reduction is a projection, not a measured result.</p>
+          <div class="cs-actions">
+            <a class="btn" href="ai-product.html">Back to AI Product</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© <span id="year">2026</span> Aditi Attavar</span>
+      <span>Los Angeles, CA</span>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
