@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CO₂ Emissions and GDP Per Capita · Aditi Attavar</title>
-  <meta name="claude:search" content="A data analytics project page in a personal portfolio: CO₂ Emissions and GDP Per Capita. Readers see the business question, key figures, approach, findings with charts, and links to the code. Black background with magenta accents.">
-  <meta name="description" content="Richer countries emit more, but how strong is that link once you account for birth rates, poverty and renewables? A regression across 70 countries, and an honest look at where it breaks down.">
+  <meta name="claude:search" content="A statistics case study page about the relationship between CO2 emissions and GDP per capita across 70 countries. Readers see the question, the data, a scatterplot, standardised regression coefficients, an expandable coefficient table, residual diagnostics and outliers, the difference between correlation, association and causation, and a link to the code. Black background with magenta accents, part of a personal portfolio.">
+  <meta name="description" content="CO₂ emissions and GDP per capita: a regression across 70 countries from 1990 to 2023, with careful reading of association versus causation.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/case-study.css">
+  <link rel="stylesheet" href="../assets/css/themes.css">
 </head>
-<body class="dp">
+<body class="dp theme-co2">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -33,33 +34,96 @@
         <a class="cs-back" href="data-analytics.html">← Business Intelligence &amp; Data Analytics</a>
         <div class="cs-hero-grid">
           <div>
-            <p class="cs-kicker">Environment &amp; Economics · Statistical Modelling</p>
-            <h1>CO₂ Emissions and GDP Per Capita</h1>
-            <p class="cs-dek">Richer countries emit more, but how strong is that link once you account for birth rates, poverty and renewables? A regression across 70 countries, and an honest look at where it breaks down.</p>
-            <p class="cs-meta">Group project</p>
+            <h1>Richer countries emit more. That doesn't mean emissions make them rich.</h1>
+            <p class="cs-dek">Across 70 countries and three decades, CO₂ emissions per person were the strongest predictor of income in our regression. The harder part was saying what that does and doesn't mean, and showing where a simple model stops fitting.</p>
+            <p class="cs-meta">Group project · Team of seven · Business Analytics and Data Driven Decision Making coursework, USC Marshall</p>
           </div>
-          <figure class="cs-hero-img chart-hero" style="aspect-ratio:16/10"><img src="../assets/img/projects/co2-gdp.jpg" alt="Scatterplot of CO2 emissions per capita against GDP per capita" style="object-fit:contain"></figure>
+          <figure class="cs-hero-img chart-cover">
+            <img src="../assets/img/projects/co2-gdp.jpg" alt="Scatterplot of CO2 emissions per person against GDP per capita for 1,308 country-years" width="1600" height="1000">
+          </figure>
         </div>
-        <p class="my-contribution"><strong>My contribution:</strong> I worked on the data, the regression and the Tableau visuals.</p>
+        <p class="my-contribution"><strong>My contribution:</strong> I worked on the data, the regression modelling and the Tableau visuals, together with a teammate.</p>
       </div>
     </section>
 
     <section class="cs tint">
       <div class="wrap">
         <div class="cs-narrow">
-          <p class="num">Overview</p>
-          <h2>How emissions and social indicators move with national income.</h2>
-          <p>We sourced country-level data from Our World in Data and asked how strongly CO₂ emissions, birth rate, renewable energy share and extreme poverty are associated with GDP per capita.</p>
+          <p class="num">The question</p>
+          <h2>Is economic growth still tied to carbon?</h2>
+          <p>With renewable energy growing, we wanted to test how closely national income still moves with emissions, once other social and economic conditions are taken into account. No dataset was provided, so we built our own from Our World in Data, joining six indicator series on country and year.</p>
         </div>
-        <div class="cs-stats"><div><b>1,308</b><span>country-year observations, 1990–2023</span></div><div><b>70</b><span>countries</span></div><div><b>R² ≈ 0.58</b><span>share of variation in GDP per capita explained</span></div></div>
+        <div class="cs-stats">
+          <div><b>1,308</b><span>country-year observations</span></div>
+          <div><b>70</b><span>countries, from 1990 to 2023</span></div>
+          <div><b>r = 0.62</b><span>correlation between CO₂ per person and GDP per capita</span></div>
+        </div>
+        <div class="sides three" style="margin-top:22px">
+          <article><h3>What we predicted</h3><p>GDP per capita, adjusted for inflation and living costs.</p></article>
+          <article><h3>Main input</h3><p>CO₂ emissions per person, in tonnes, from fossil fuels and industry.</p></article>
+          <article><h3>Held constant</h3><p>Year, birth rate, renewable share of energy, and share of people in extreme poverty.</p></article>
+        </div>
       </div>
     </section>
 
     <section class="cs">
       <div class="wrap">
         <div class="cs-narrow">
-          <h2>Approach</h2>
-          <ol class="step-list"><li>Joined separate indicator series on country and year into one dataset.</li><li>Explored each indicator against GDP per capita in Tableau.</li><li>Fit a multiple regression in Python with standardized predictors, so their effects can be compared.</li><li>Checked residuals, constant variance, multicollinearity and influential points.</li></ol>
+          <p class="num">The evidence</p>
+          <h2>A strong link, with a wide spread</h2>
+          <p>The scatterplot shows the basic pattern: higher-emitting country-years tend to be richer, but the spread grows at the top. Some very rich economies emit modestly, and some heavy emitters are only middle-income.</p>
+        </div>
+        <figure class="cs-photo chart"><img src="../assets/img/case-studies/co2-gdp/co2_vs_gdp_scatter.jpg" alt="Tableau scatterplot of CO2 emissions per capita against GDP per capita, rising overall with a wide spread at higher values" loading="lazy"><figcaption>CO₂ emissions per person against GDP per capita, one point per country-year (Tableau)</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="cs tint">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <p class="num">The model</p>
+          <h2>What the regression says, read carefully</h2>
+          <p>We fit a multiple linear regression in Python. Our first model included both total and per-person emissions; we dropped total emissions because it carried the same information and blurred both effects. We standardised the inputs so their coefficients could be compared by size.</p>
+        </div>
+        <div class="cs-split chart-split">
+          <figure class="cs-photo chart"><img src="../assets/img/case-studies/co2-gdp/standardized_coefficients.jpg" alt="Standardised coefficients: CO2 per capita largest and positive, then renewable energy and year positive, birth rate and extreme poverty negative" loading="lazy"><figcaption>Standardised coefficients: the size and direction of each input's association with GDP per capita</figcaption></figure>
+          <div>
+            <div class="cs-stats cs-stats-2 compact">
+              <div><b>R² ≈ 0.58</b><span>share of variation in GDP per capita explained</span></div>
+              <div><b>≈ $14,900</b><span>higher GDP per capita per standard deviation of CO₂ (about 5 tonnes per person)</span></div>
+            </div>
+            <p style="margin-top:16px">Holding the other inputs constant, that works out to roughly $3,000 of GDP per capita for each extra tonne of CO₂ per person. Renewable energy share and year were also positively associated with income; birth rate and extreme poverty, negatively.</p>
+          </div>
+        </div>
+        <details class="more-results">
+          <summary>See the full coefficients</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Input</th><th>Standardised coefficient</th><th>Per unit</th><th>p-value</th></tr></thead>
+              <tbody>
+                <tr><td>CO₂ per person (tonnes)</td><td>+14,922</td><td>+$3,011 per tonne</td><td>&lt; 0.001</td></tr>
+                <tr><td>Renewable share of energy (%)</td><td>+6,724</td><td>+$438 per point</td><td>&lt; 0.001</td></tr>
+                <tr><td>Year</td><td>+4,040</td><td>+$467 per year</td><td>&lt; 0.001</td></tr>
+                <tr><td>Birth rate (per 1,000 people)</td><td>−4,161</td><td>−$771 per birth</td><td>&lt; 0.001</td></tr>
+                <tr><td>Extreme poverty (% of people)</td><td>−1,404</td><td>−$128 per point</td><td>0.019</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">Pooled OLS on 1,308 observations; R² 0.581, adjusted R² 0.579. Standardised coefficients are in dollars of GDP per capita per one standard deviation of each input. p-values assume independent observations, which repeated years of the same country are not, so they overstate the precision.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="cs">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <p class="num">Where it breaks</p>
+          <h2>The model is weakest where it matters most</h2>
+          <p>The diagnostics were as informative as the coefficients. Prediction errors widened as predicted income rose, the residuals weren't normally distributed, and the richest observations were consistently under-predicted. A straight line fits the middle of the world's economies far better than the top.</p>
+        </div>
+        <figure class="cs-photo chart" style="max-width:860px"><img src="../assets/img/case-studies/co2-gdp/model_diagnostics.jpg" alt="Four diagnostic panels: actual versus predicted values falling below the line at high incomes, a fanning residual plot, a right-skewed residual histogram and a curved Q-Q plot" loading="lazy"><figcaption>Model fit and residual diagnostics</figcaption></figure>
+        <div class="cs-duo" style="margin-top:22px">
+          <article><h3>Richer than the model expects</h3><p>Luxembourg and Ireland had the largest positive errors, with income far above what their emissions and other inputs predicted. Their GDP depends heavily on finance and multinational activity, which this model has no way to see.</p></article>
+          <article><h3>Poorer than the model expects</h3><p>China in recent years, Kazakhstan, Trinidad and Tobago and Estonia in 1993 had among the largest negative errors: heavy emitters with lower incomes than their emissions suggested.</p></article>
         </div>
       </div>
     </section>
@@ -67,30 +131,33 @@
     <section class="cs tint">
       <div class="wrap">
         <div class="cs-narrow">
-          <h2>Findings</h2>
-          <ul class="verdict-list plain"><li>CO₂ per capita had the strongest positive association with GDP per capita of the five predictors.</li><li>Year and renewable share were positively associated; birth rate and extreme poverty negatively.</li><li>Errors widen at higher incomes, which is where a simple linear model stops being adequate.</li></ul>
+          <p class="num">What it means</p>
+          <h2>Correlation, association and cause are three different claims</h2>
         </div>
-        <figure class="cs-photo chart"><img src="../assets/img/projects/details/co2-coefficients.jpg" alt="Bar chart of standardized regression coefficients" loading="lazy"><figcaption>Standardized coefficients: relative size and direction of each association.</figcaption></figure>
+        <div class="sides three">
+          <article><h3>Correlation</h3><p>Emissions and income rise together across these countries and years (r = 0.62). This much the data shows directly.</p></article>
+          <article><h3>Association</h3><p>The link stays strong after accounting for year, birth rate, renewables and poverty. That's what the regression adds.</p></article>
+          <article><h3>Causation</h3><p>Not shown. Richer economies use more energy, so income may drive emissions as much as the reverse, and factors outside the model, such as industry mix and natural resources, shape both.</p></article>
+        </div>
+        <p class="concept-note">So the finding is not that emitting more would make a country richer. It's that, in this data, growth and carbon have still moved together, and that renewables were associated with higher income too.</p>
       </div>
     </section>
 
-    <section class="cs">
+    <section class="cs cs-end">
       <div class="wrap">
-        <div class="cs-narrow">
-          <h2>How to read the result</h2>
-          <ul class="verdict-list plain"><li>These are associations, not causal effects. Wealthier economies use more energy, so the link plausibly runs both ways.</li><li>Pooled OLS ignores country-specific differences, so the reported precision is likely overstated.</li></ul>
+        <div class="cs-narrow" style="margin-inline:auto">
+          <p class="num">What it showed</p>
+          <h2>A good model knows where it's wrong</h2>
+          <p>The regression confirmed a strong, consistent association between emissions and income, but its most useful output was its failures: the economies it couldn't explain, and the reasons a single straight line can't describe both developing and very rich countries.</p>
+          <p class="small">Limits and next steps: the data is observational, unbalanced across countries (from 1 to 34 years each), and pooled without country effects. Next steps would be modelling the log of GDP, adding country fixed effects and testing on held-out data.</p>
+          <div class="cs-actions">
+            <a class="btn primary" href="https://github.com/AditiAttavar28/CO2-GDP-Regression-Analysis" target="_blank" rel="noopener">View on GitHub</a>
+            <a class="btn" href="data-analytics.html">Back to the collection</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="cs cs-end tint">
-      <div class="wrap">
-        <div class="cs-actions">
-          <a class="btn primary" href="https://github.com/AditiAttavar28/CO2-GDP-Regression-Analysis" target="_blank" rel="noopener">View on GitHub</a>
-          <a class="btn" href="data-analytics.html">Back to the collection</a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">

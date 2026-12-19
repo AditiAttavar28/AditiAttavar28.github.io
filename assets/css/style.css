@@ -253,7 +253,7 @@ section { padding: var(--space) 0; }
 }
 
 /* =========================================================
-   PALETTE: black and magenta (current)
+   PALETTE: Black and Dusty Rose (current): #0C0C0D background, #17171A cards, #D9A0B0 accent, name and headings, #F4F4F6 / #E6E6EA / #A3A3AD text.
    Every colour on the site comes from these tokens.
    To go back to the cream / pink / sage version, add
    <link rel="stylesheet" href="assets/css/palette-cream.css">
@@ -267,12 +267,12 @@ section { padding: var(--space) 0; }
   --band: #141416;          /* alternating case-study bands */
   --panel: #1f1f23;         /* stat boxes, insight pairs */
   --hover: #232327;
-  --accent: #e0218a;        /* magenta: name, headings, buttons, highlights */
-  --accent-ink: #ff5aae;    /* magenta for small text on black */
-  --accent-hover: #c01a75;
-  --accent-soft: #3b1029;   /* quiet magenta fills */
-  --on-accent: #ffffff;
-  --heading: #e0218a;       /* section titles */
+  --accent: #D9A0B0;        /* dusty rose: name, headings, buttons, highlights */
+  --accent-ink: #E8BCC8;    /* lighter rose for small text on black */
+  --accent-hover: #C4889A;
+  --accent-soft: #33242A;   /* quiet rose fills */
+  --on-accent: #0c0c0d;
+  --heading: #D9A0B0;       /* section titles */
   --strong: #f4f4f6;        /* card titles, company names, key numbers */
   --on-strong: #0c0c0d;
   --ink: #e6e6ea;           /* body text */
@@ -285,7 +285,7 @@ section { padding: var(--space) 0; }
   --header-line: #232327;
   --backdrop: rgba(0, 0, 0, .72);
   --frame: #f4f4f6;         /* photo frame */
-  --frame-offset: #e0218a;  /* block offset behind photos */
+  --frame-offset: #D9A0B0;  /* block offset behind photos */
   --logo-bg: #232327;
   --chart-bg: #f4f4f5;      /* charts keep a light panel so they stay readable */
   --photo-bg: #1c1c1f;
@@ -294,9 +294,29 @@ section { padding: var(--space) 0; }
   --track: #26262b;
   --bar: #6b6b75;
   --bar-base: #3a3a41;
-  --quote-line: #e0218a;
-  --callout-accent: #c4127a;
+  --quote-line: #D9A0B0;
+  --callout-accent: #D9A0B0;
 }
 /* Projects intro line: under the heading, pink italic (matches the About lead) */
 .projects .section-head { display: block; }
 .projects .section-note { color: var(--accent-ink); font-size: clamp(19px, 2vw, 22px); font-weight: 500; font-style: italic; line-height: 1.4; margin: 6px 0 0; max-width: none; text-align: left; }
+
+/* ---------- compact collection row (design experiment) ----------
+   Four across on wide screens, 2×2 on laptops and tablets, stacked on phones.
+   ?layout=classic restores the earlier 2×2 cards for comparison. */
+.classic-only { display: none; }
+.layout-classic .classic-only { display: block; }
+.project-grid.collections:not(.classic) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.project-grid.collections:not(.classic) .media { aspect-ratio: 16 / 10; }
+.project-grid.collections:not(.classic) .card-body { padding: 14px 16px 12px; }
+.project-grid.collections:not(.classic) .card h3 { font-size: 17px; line-height: 1.28; margin-bottom: 4px; }
+.project-grid.collections:not(.classic) .card .subtitle { font-size: 13px; line-height: 1.4; margin: 0 0 8px; }
+.project-grid.collections:not(.classic) .hook { font-size: 14px; line-height: 1.5; margin-bottom: 10px; }
+.project-grid.collections:not(.classic) .tags { margin-bottom: 12px; }
+.project-grid.collections:not(.classic) .card-foot { padding-top: 10px; }
+.project-grid.collections:not(.classic) .view { min-height: 38px; font-size: 14px; }
+@media (max-width: 1199px) { .project-grid.collections:not(.classic) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
+@media (max-width: 639px) { .project-grid.collections:not(.classic) { grid-template-columns: 1fr; } }
+/* Brand and hero name: the site name and hero name use the home accent. */
+.brand { color: #D9A0B0; }
+.hero-name { color: #D9A0B0; }

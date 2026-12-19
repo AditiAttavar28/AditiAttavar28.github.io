@@ -94,6 +94,10 @@
 
   /* ---------- projects ---------- */
   const COVER = "#2a2a30";
+  /* Design experiment: the home page shows the compact four-across collection row.
+     Add ?layout=classic to the address to see the earlier 2×2 layout for comparison. */
+  const CLASSIC = new URLSearchParams(location.search).get("layout") === "classic";
+  if (CLASSIC) document.documentElement.classList.add("layout-classic");
   function media(p, eager) {
     const badge = p.badge ? `<span class="badge">${esc(p.badge)}</span>` : "";
     if (p.image) return `<div class="media${p.imageFit === "cover" ? " photo" : ""}"><img src="${esc(safeUrl(p.image))}" alt="${esc(p.imageAlt || p.title)}"${eager ? "" : ' loading="lazy"'}>${badge}</div>`;
@@ -121,8 +125,8 @@
         <p class="meta">${meta(p)}</p>
         <h3>${esc(p.title)}</h3>
         ${p.subtitle ? `<p class="subtitle">${esc(p.subtitle)}</p>` : ""}
-        <p class="hook">${esc(p.hook || p.summary)}</p>
-        ${tags(p)}
+        <p class="hook">${esc((CLASSIC ? p.hook : p.cardHook) || p.hook || p.summary)}</p>
+        ${tags(p.collection && !CLASSIC && p.cardTags ? Object.assign({}, p, { tags: p.cardTags }) : p)}
         <div class="card-foot">
           ${p.page
             ? `<a class="view" href="${esc(safeUrl(p.page))}">${esc(p.cta || "View project")}</a>`
@@ -184,6 +188,7 @@
   const visible = () => PROJECTS.filter((p) => p.show !== false);
 
   function renderProjects() {
+    $("#projectGrid").classList.toggle("classic", CLASSIC);
     $("#projectGrid").innerHTML = list(visible().filter((p) => !p.hub), projectCard);
   }
 

@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Where LA&#x27;s Construction Money Goes · Aditi Attavar</title>
-  <meta name="claude:search" content="A data analytics project page in a personal portfolio: Where LA&#x27;s Construction Money Goes. Readers see the business question, key figures, approach, findings with charts, and links to the code. Black background with magenta accents.">
-  <meta name="description" content="The ZIP codes with the most building permits aren&#x27;t where Los Angeles spends the most on construction. 177,704 permits, read in counts and in dollars.">
+  <title>Where LA's Construction Money Goes · Aditi Attavar</title>
+  <meta name="claude:search" content="A data analytics case study page about Los Angeles building permits. Readers see the question, the Snowflake data, top ZIP codes by permit count versus valuation, a permit map, permit types and project valuation bands, yearly totals, contractor coverage, dashboard screenshots and a link to the code. Black background with magenta accents, part of a personal portfolio.">
+  <meta name="description" content="Where LA's construction money goes: 177,704 Los Angeles building permits worth $22.93B, read in counts and in dollars.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/case-study.css">
+  <link rel="stylesheet" href="../assets/css/themes.css">
 </head>
-<body class="dp">
+<body class="dp theme-la">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -33,12 +34,13 @@
         <a class="cs-back" href="data-analytics.html">← Business Intelligence &amp; Data Analytics</a>
         <div class="cs-hero-grid">
           <div>
-            <p class="cs-kicker">Urban Development · Business Intelligence</p>
-            <h1>Where LA&#x27;s Construction Money Goes</h1>
-            <p class="cs-dek">The ZIP codes with the most building permits aren&#x27;t where Los Angeles spends the most on construction. 177,704 permits, read in counts and in dollars.</p>
-            
+            <h1>Where LA files the most permits isn't where it spends the most</h1>
+            <p class="cs-dek">I followed 177,704 Los Angeles building permits, worth $22.93 billion, from January 2020 to May 2023. Counted one way, Porter Ranch leads the city. Counted in dollars, Westchester does, by a wide margin. Reading construction in both counts and dollars changes what the city's building activity means.</p>
+            <p class="cs-meta">Individual project · Snowflake, Snowpark, Python and Streamlit</p>
           </div>
-          <figure class="cs-hero-img chart-hero" style="aspect-ratio:16/10"><img src="../assets/img/projects/la-permits.jpg" alt="Dashboard map of building permit locations across Los Angeles" style="object-fit:cover"></figure>
+          <figure class="cs-hero-img chart-cover">
+            <img src="../assets/img/projects/la-permits.jpg" alt="Building permit locations across Los Angeles, plotted as magenta points" width="1600" height="1000">
+          </figure>
         </div>
       </div>
     </section>
@@ -46,60 +48,104 @@
     <section class="cs tint">
       <div class="wrap">
         <div class="cs-narrow">
-          <p class="num">Overview</p>
-          <h2>Following $22.93B of permits across Los Angeles.</h2>
-          <p>Permit counts and permit dollars tell different stories. I analyzed every LA building permit from January 2020 to May 2023 to see where construction activity and investment really concentrate, what kind of work it is, and who does it.</p>
+          <p class="num">The question</p>
+          <h2>Where does a city's construction money actually go?</h2>
+          <p>A permit is a record that construction is about to happen: where, what kind and roughly how much it will cost. Together, the city's permits are a map of where people and businesses are investing. I wanted to know where that activity concentrates, what kind of work makes it up and who does it.</p>
         </div>
-        <div class="cs-stats"><div><b>177,704</b><span>permits, Jan 2020 – May 2023</span></div><div><b>$22.93B</b><span>in total project valuation</span></div><div><b>$20K</b><span>median project, against a $182K mean</span></div></div>
+        <div class="cs-stats">
+          <div><b>177,704</b><span>building permits</span></div>
+          <div><b>$22.93B</b><span>in project valuation</span></div>
+          <div><b>Jan 2020 – May 2023</b><span>with 2023 a partial year</span></div>
+        </div>
+        <div class="cs-duo" style="margin-top:22px">
+          <article><h3>Data in Snowflake</h3><p>The permits lived in a Snowflake database. I queried them through a Snowpark session, parsed dates, turned valuations stored as text ("$12,500") into numbers, kept permits from 2020 onwards and joined a contractor license table to put names to license numbers.</p></article>
+          <article><h3>Five questions, in order</h3><p>When did activity change, where did it concentrate, what was built, how much did projects cost, and who built them? Each answer raised the next question, and every step looked at permit counts and dollars side by side.</p></article>
+        </div>
       </div>
     </section>
 
     <section class="cs">
       <div class="wrap">
         <div class="cs-narrow">
-          <h2>Five questions, in order</h2>
-          <ol class="step-list"><li>When: how did permits and valuation change year to year?</li><li>Where: which ZIP codes lead on permits, and which on dollars?</li><li>What: which types of work make up the permits?</li><li>How much: how is valuation distributed across projects?</li><li>Who: which contractors hold the most permits?</li></ol>
+          <p class="num">Where</p>
+          <h2>Two maps of the same city</h2>
+          <p>Porter Ranch (ZIP 91326) filed the most permits, 5,902. Westchester (90045) had the highest total valuation, about $2.66 billion, several times any other ZIP code and about 12% of the city's total. Only six ZIP codes appear in both top-15 lists.</p>
         </div>
+        <figure class="cs-photo chart"><img src="../assets/img/case-studies/la-permits/zip_volume_vs_value.jpg" alt="Two bar charts: top 15 ZIP codes by number of permits, led by 91326, and top 15 by total valuation, led by 90045 at about $2.66 billion" loading="lazy"><figcaption>Top 15 ZIP codes by permit count (left) and by total valuation (right)</figcaption></figure>
+        <figure class="cs-photo chart"><img src="../assets/img/case-studies/la-permits/dashboard_map.jpg" alt="Map of permit locations across Los Angeles, from the San Fernando Valley down to the harbor" loading="lazy"><figcaption>Permit locations from my dashboard, in its default filtered view (up to 5,000 permits shown)</figcaption></figure>
+        <p class="concept-note">Neighbourhood names come from a ZIP code lookup, not from the permit data.</p>
       </div>
     </section>
 
     <section class="cs tint">
       <div class="wrap">
         <div class="cs-narrow">
-          <h2>What the data showed</h2>
-          <ul class="verdict-list plain"><li>Permits rose 27% and valuation 18% from 2020 to 2022.</li><li>A third of permits are alterations or repairs; new buildings are only 7%.</li><li>Porter Ranch (91326) has the most permits, but Westchester (90045) has the most investment, at about $2.66B.</li><li>The 2.4% of permits over $500K carry a disproportionate share of the dollars.</li></ul>
+          <p class="num">What and how much</p>
+          <h2>Mostly repairs, and a few very large projects</h2>
+          <p>A third of all permits were for alterations and repairs to existing buildings. New buildings were only 7%. That explains the gap between the two maps: high-count areas are full of individual home improvements, while the dollars sit in a small number of large projects.</p>
         </div>
-        <figure class="cs-photo chart"><img src="../assets/img/projects/details/la-zip.jpg" alt="Two bar charts comparing the top ZIP codes by permit count and by total valuation" loading="lazy"><figcaption>The busiest ZIP codes (left) and the highest-value ones (right) are different lists.</figcaption></figure>
+        <div class="cs-stats">
+          <div><b>33%</b><span>alterations and repairs (57,956 permits)</span></div>
+          <div><b>7%</b><span>new buildings (12,994 permits)</span></div>
+          <div><b>$20K</b><span>median project</span></div>
+          <div><b>$181,944</b><span>mean project, pulled up by a few large ones</span></div>
+        </div>
+        <figure class="cs-photo chart" style="margin-top:22px"><img src="../assets/img/case-studies/la-permits/valuation_distribution.jpg" alt="Left: permits by valuation band, with the most under $5,000. Right: median valuation by permit type, highest for fire sprinklers at about $325,000" loading="lazy"><figcaption>Permits by valuation band (left) and median valuation by permit type (right)</figcaption></figure>
+        <p style="max-width:68ch">The median project cost $20,000, and 36,835 permits were under $5,000. Only 4,302 permits, 2.4%, were valued over $500,000, but those carried a disproportionate share of the money. With a distribution this skewed, the average describes almost no real project, so the analysis leans on medians and bands. These summary figures exclude zero valuations and the top 1%.</p>
       </div>
     </section>
 
     <section class="cs">
       <div class="wrap">
         <div class="cs-narrow">
-          <h2>The dashboard</h2>
-          <p>I built a Streamlit in Snowflake dashboard with filters for year, permit type, ZIP code and valuation, four KPI cards, a monthly trend, a permit map and a data explorer.</p>
+          <p class="num">When and who</p>
+          <h2>Growth, spread across thousands of contractors</h2>
+          <p>From 2020 to 2022, permits rose 27% and valuation 18%. The 2023 figures cover only January to May 19, so they show a partial year, not a decline.</p>
         </div>
-        <figure class="cs-photo chart"><img src="../assets/img/projects/details/la-dashboard.jpg" alt="Dashboard header with four KPI cards" loading="lazy"><figcaption>Dashboard KPIs in its default filtered view.</figcaption></figure>
+        <div class="table-wrap" style="max-width:640px">
+          <table>
+            <thead><tr><th>Year</th><th>Permits</th><th>Total valuation</th></tr></thead>
+            <tbody>
+              <tr><td>2020</td><td>46,208</td><td>$6.67B</td></tr>
+              <tr><td>2021</td><td>52,089</td><td>$6.36B</td></tr>
+              <tr><td>2022</td><td>58,774</td><td>$7.84B</td></tr>
+              <tr><td>2023 (Jan – May 19)</td><td>20,633</td><td>$2.05B</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cs-narrow" style="margin-top:26px">
+          <p>The permits list 12,968 license numbers. Solar installers were among the busiest names: Tesla Energy Operations with 2,580 permits and Sunrun with 1,237. But 41,507 permits, 23.4%, carry license number 0, meaning no contractor is recorded, so any conclusion about who builds LA comes with a large gap.</p>
+        </div>
       </div>
     </section>
 
     <section class="cs tint">
       <div class="wrap">
         <div class="cs-narrow">
-          <h2>Data caveats</h2>
-          <ul class="verdict-list plain"><li>2023 covers only January to May 19, so it isn&#x27;t comparable to full years.</li><li>23.4% of permits list no contractor (license number 0), which limits contractor-level conclusions.</li><li>The analysis is descriptive, not causal.</li></ul>
+          <p class="num">The dashboard</p>
+          <h2>The same questions, with filters</h2>
+          <p>I built an interactive dashboard with Streamlit in Snowflake. It filters by year, permit type, ZIP code and valuation range, and has a section for each of the five questions, a monthly trend, a permit map and a data explorer. It runs against the course's Snowflake database, so it isn't publicly hosted. The code is in the repository.</p>
         </div>
+        <figure class="cs-photo chart"><img src="../assets/img/case-studies/la-permits/dashboard_overview.jpg" alt="Dashboard header with four summary cards: total permits, total investment, unique ZIP codes and unique contractors" loading="lazy"><figcaption>Dashboard header, in its default filtered view</figcaption></figure>
+        <figure class="cs-photo chart"><img src="../assets/img/case-studies/la-permits/dashboard_monthly_trend.jpg" alt="Line chart of monthly permits from January 2020 to May 2023, with a dip in spring 2020" loading="lazy"><figcaption>Monthly permits issued. The default view filters out the highest and missing valuations, so its totals are lower than the full data.</figcaption></figure>
       </div>
     </section>
 
     <section class="cs cs-end">
       <div class="wrap">
-        <div class="cs-actions">
-          <a class="btn primary" href="https://github.com/AditiAttavar28/LA-Permit-Data-Analysis" target="_blank" rel="noopener">View on GitHub</a>
-          <a class="btn" href="data-analytics.html">Back to the collection</a>
+        <div class="cs-narrow" style="margin-inline:auto">
+          <p class="num">What it showed</p>
+          <h2>Count it, then price it</h2>
+          <p>A rising permit count in this period mostly meant renovation, not new development. And the busiest neighbourhoods weren't where investment concentrated. Anyone using permits to judge where a city is growing, whether a planner, a lender or a contractor, needs to read the counts and the dollars separately.</p>
+          <p class="small">Limits worth knowing: the analysis is descriptive, not causal. 2023 is a partial year, nearly a quarter of permits have no contractor, and re-running it needs access to the course database.</p>
+          <div class="cs-actions">
+            <a class="btn primary" href="https://github.com/AditiAttavar28/LA-Permit-Data-Analysis" target="_blank" rel="noopener">View on GitHub</a>
+            <a class="btn" href="data-analytics.html">Back to the collection</a>
+          </div>
         </div>
       </div>
     </section>
+
   </main>
 
   <footer class="site-footer">

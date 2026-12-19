@@ -32,7 +32,7 @@
   }
 
   const wide = (p) => `
-    <article class="hub-item${p.featured ? " flagship" : ""}">
+    <article class="hub-item${p.featured ? " flagship" : ""}${p.theme ? " theme-" + esc(p.theme) : ""}">
       ${p.previews
         ? `<div class="hub-previews">${list(p.previews, (v) => `<figure><img src="${esc(up(v.image))}" alt="" loading="lazy"><figcaption>${esc(v.label)} <span>· ${esc(v.note)}</span></figcaption></figure>`)}</div>`
         : `<figure class="hub-media"><img src="${esc(up(p.hubImage || p.image))}" alt="${esc(p.hubImageAlt || p.imageAlt || "")}"></figure>`}
@@ -48,11 +48,12 @@
     </article>`;
 
   const card = (p) => `
-    <article class="card">
+    <article class="card${p.theme ? " theme-" + esc(p.theme) : ""}">
       <div class="media${p.imageFit === "cover" ? " photo" : ""}">${p.image ? `<img src="${esc(up(p.image))}" alt="${esc(p.imageAlt || "")}" loading="lazy">` : ""}${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}</div>
       <div class="card-body">
         <p class="meta">${meta(p)}</p>
         <h3>${esc(p.title)}</h3>
+        ${p.subtitle ? `<p class="subtitle">${esc(p.subtitle)}</p>` : ""}
         <p class="hook">${esc(p.hook)}</p>
         ${tags(p)}
         <div class="card-foot"><a class="view" href="${esc(open(p))}">${esc(p.cta || "View project")}</a></div>

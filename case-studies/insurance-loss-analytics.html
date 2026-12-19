@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Insurance Loss Analytics · Aditi Attavar</title>
-  <meta name="claude:search" content="A data analytics project page in a personal portfolio: Insurance Loss Analytics. Readers see the business question, key figures, approach, findings with charts, and links to the code. Black background with magenta accents.">
-  <meta name="description" content="Does your car predict your next insurance claim, or does your loyalty? Across 39,928 policies, how long someone had stayed with their insurer mattered more than anything about their vehicle.">
+  <meta name="claude:search" content="A data science case study page about insurance loss prediction that won first place at a USC Marshall MSBA showcase. Readers see the business problem, three prediction targets, why zero-inflated claim data needs Tweedie models, the modelling approach, model comparison tables, SHAP charts, premium adequacy and customer segments, the team photo and poster, and links to the code, report and poster. Black background with magenta accents, part of a personal portfolio.">
+  <meta name="description" content="Insurance Loss Analytics: predicting claim cost and claim likelihood across 39,928 auto policies, and turning the models into pricing and underwriting signals. 1st place, USC Marshall MSBA Showcase.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/case-study.css">
+  <link rel="stylesheet" href="../assets/css/themes.css">
 </head>
-<body class="dp">
+<body class="dp theme-insurance">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -33,12 +34,14 @@
         <a class="cs-back" href="data-analytics.html">← Business Intelligence &amp; Data Analytics</a>
         <div class="cs-hero-grid">
           <div>
-            <p class="award-chip">1st place, MSBA Showcase</p>
-            <h1>Insurance Loss Analytics</h1>
-            <p class="cs-dek">Does your car predict your next insurance claim, or does your loyalty? Across 39,928 policies, how long someone had stayed with their insurer mattered more than anything about their vehicle.</p>
-            <p class="cs-meta">Group project · Insurance &amp; Risk Analytics · 2026</p>
+            <p class="award-chip">1st place · USC Marshall MSBA Showcase</p>
+            <h1>What predicts an insurance claim: the car, or the customer's history?</h1>
+            <p class="cs-dek">Across 39,928 auto policies, how long someone had stayed with their insurer said more about their claim risk than anything about their vehicle. We built models to predict claim cost and claim likelihood, then turned them into signals for pricing and underwriting.</p>
+            <p class="cs-meta">Group project · Team of six · DSO 530 Applied Modern Statistical Learning Methods, USC Marshall · May 2026</p>
           </div>
-          <figure class="cs-hero-img chart-hero" style="aspect-ratio:16/10"><img src="../assets/img/projects/insurance.jpg" alt="Charts showing loss cost and claim rate falling as policy duration increases" style="object-fit:contain"></figure>
+          <figure class="cs-hero-img chart-cover">
+            <img src="../assets/img/projects/insurance-cover.jpg" alt="Illustration of a car in front of a shield containing a falling risk line, beside a policy document" width="1600" height="1000">
+          </figure>
         </div>
         <p class="my-contribution"><strong>My contribution:</strong> I worked on data cleaning, analysis and modeling.</p>
       </div>
@@ -47,28 +50,15 @@
     <section class="cs tint">
       <div class="wrap">
         <div class="cs-narrow">
-          <p class="num">Overview</p>
-          <h2>Predicting claims so an insurer can price risk fairly.</h2>
-          <p>Insurers that misprice premiums overcharge safe drivers, who leave, and undercharge risky ones, who stay. We built models to predict whether each policy would claim and how much it would cost, then translated them into pricing and retention advice.</p>
+          <p class="num">The business problem</p>
+          <h2>Price a policy wrong and the wrong customers stay</h2>
+          <p>An insurer that overcharges safe drivers loses them to competitors. One that undercharges risky drivers keeps them. Over time the portfolio fills with the customers it priced worst, a pattern called adverse selection. Pricing well starts with estimating what each policy is likely to cost.</p>
+          <p>We predicted three things for every policy:</p>
         </div>
-        <div class="cs-stats"><div><b>0.70 → 0.79</b><span>ROC-AUC for claim prediction, on held-out data</span></div><div><b>22.4% vs 3.3%</b><span>claim rate: first-year vs 10+ year policies</span></div><div><b>39,928</b><span>policies in the training data</span></div></div>
-      </div>
-    </section>
-
-    <section class="cs">
-      <div class="wrap">
-        <div class="cs-narrow">
-          <h2>The challenge</h2>
-          <p>Claim costs were zero for 89% of policies and extremely skewed for the rest. Ordinary regression handles that shape badly, and accuracy alone hides how rare claims are.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="cs tint">
-      <div class="wrap">
-        <div class="cs-narrow">
-          <h2>How we approached it</h2>
-          <ol class="step-list"><li>Cleaned the data: dropped 453 corrupt rows and filled missing fuel types in the test set with a Random Forest classifier.</li><li>Set a Tweedie GLM baseline, a model built for zero-heavy, long-tailed costs.</li><li>Compared XGBoost and LightGBM with Tweedie loss, then stacked them with a Random Forest under a Ridge meta-model.</li><li>Trained an XGBoost classifier for claim likelihood, weighting the rare claim class and tuning with cross-validation.</li><li>Explained the models with SHAP and grouped customers into four K-means segments.</li></ol>
+        <div class="sides three">
+          <article><h3>Loss cost (LC)</h3><p>The average cost per claim on a policy. Zero if it never claimed.</p><p><b>How much?</b></p></article>
+          <article><h3>Historically adjusted loss cost (HALC)</h3><p>The same cost, scaled by the policy's past claim-rate factor, so a history of claims counts.</p><p><b>How much, given the past?</b></p></article>
+          <article><h3>Claim status (CS)</h3><p>Whether the policy had at least one claim.</p><p><b>Will it claim at all?</b></p></article>
         </div>
       </div>
     </section>
@@ -76,28 +66,178 @@
     <section class="cs">
       <div class="wrap">
         <div class="cs-narrow">
-          <h2>What we found</h2>
-          <ul class="verdict-list plain"><li>Policy tenure was the strongest signal in all three models. Behavior and contract history outranked horsepower, weight and fuel type.</li><li>Cancellation history formed a U-shape: customers with a few past cancellations claimed least (5.5–6.1%), while those with none claimed at 13.1%.</li><li>The $0–200 and $400–600 premium bands had the highest losses relative to premium, making them the first candidates for a pricing review.</li></ul>
+          <p class="num">The data challenge</p>
+          <h2>Most policies never claim, and the rest can cost a fortune</h2>
+          <p>Nearly nine in ten policies had no claim at all, so their cost is exactly zero. The few that did claim range from small amounts to more than $35,000. An ordinary regression aims for the middle of that and fits neither group well: it can't produce the pile of zeros, and it badly misjudges the rare expensive claims.</p>
         </div>
-        <figure class="cs-photo chart"><img src="../assets/img/projects/details/insurance-shap.jpg" alt="SHAP feature importance chart with policy duration as the top feature" loading="lazy"><figcaption>Policy duration dominates the loss-cost model&#x27;s SHAP importance.</figcaption></figure>
+        <div class="zero-split" role="img" aria-label="88.8% of policies had no claim; 11.2% had at least one">
+          <div class="z0" style="width:88.8%"><b>88.8%</b> no claim</div>
+          <div class="z1" style="width:11.2%"><b>11.2%</b></div>
+        </div>
+        <p class="small" style="margin-top:8px">Training policies with and without a claim (39,928 policies)</p>
+        <div class="cs-stats">
+          <div><b>39,928</b><span>training policies, 28 variables; 13,310 more to predict</span></div>
+          <div><b>~$65</b><span>average loss cost across all policies</span></div>
+          <div><b>$35,000+</b><span>the single largest loss cost</span></div>
+        </div>
+        <p class="cs-callout">That shape is exactly what Tweedie models are built for: <span>one distribution that handles both the zeros and the long tail of large claims. Every cost model we used has a Tweedie objective.</span></p>
       </div>
     </section>
 
     <section class="cs tint">
       <div class="wrap">
         <div class="cs-narrow">
-          <h2>Model results in detail</h2>
-          <ul class="verdict-list plain"><li>Claim cost: the stacking ensemble cut validation MSE by 2.4% against the GLM baseline (LC 324,175 → 316,465).</li><li>A two-stage model (predict a claim, then its cost) did 13–19% worse, because first-stage errors carried through, so we rejected it.</li><li>The claim threshold was set to 0.71 so the predicted claim rate (11.01%) matched the historical 11.23%.</li><li>Limits: the validation split was random rather than time-based, and segment findings are associations, not causes.</li></ul>
+          <p class="num">Our approach</p>
+          <h2>From a simple baseline to a stacked ensemble</h2>
+          <p>We started simple so every gain would be measurable, and kept each step only if it earned its place on validation data.</p>
         </div>
+        <ol class="cs-steps four">
+          <li><b>Clean</b><h3>Fix, don't guess</h3><p>Dropped 453 corrupt training rows (no fuel type, zero horsepower). For 140 such test rows, which couldn't be dropped, a small Random Forest predicted fuel type instead of filling in the most common value.</p></li>
+          <li><b>Baseline</b><h3>Tweedie GLM and logistic regression</h3><p>Simple, readable benchmarks for cost and for claim status.</p></li>
+          <li><b>Improve</b><h3>Boosted trees and new features</h3><p>XGBoost and LightGBM with Tweedie loss, tuned by cross-validation, plus five engineered features such as vehicle age, experience ratio and cancellation rate.</p></li>
+          <li><b>Combine</b><h3>A stacking ensemble</h3><p>LightGBM, XGBoost and Random Forest, blended by a Ridge model, for the final cost predictions.</p></li>
+        </ol>
+        <div class="cs-duo" style="margin-top:20px">
+          <article><h3>What we tried and dropped</h3><p>A two-stage model (predict whether a policy claims, then how much) sounded natural but did clearly worse: 13.4% higher error on LC and 18.7% on HALC, because mistakes in the first stage carried into the second.</p></article>
+          <article><h3>Handling rare claims</h3><p>Claims were the rare class, so the classifiers weighted them more heavily and were compared on ROC-AUC, which measures how well a model ranks risky policies above safe ones, rather than on accuracy.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <p class="num">Model evaluation</p>
+          <h2>Better models, honestly measured</h2>
+          <p>On claim status, the gains were real: ROC-AUC rose from 0.70 with logistic regression to 0.79 with the final XGBoost. On claim cost the models converged. The stacking ensemble was best, but only about 2% better than the GLM baseline. That's why most of the project's value is in what the models revealed, not in the last decimal of error.</p>
+        </div>
+        <div class="cs-duo stat-duo model-bars">
+          <article>
+            <h3>Claim status · ROC-AUC (higher is better)</h3>
+            <div class="mini"><span>Logistic regression</span><div class="pair-bars"><i style="width:88.3%"></i></div><b class="mini-v">0.697</b></div>
+            <div class="mini"><span>Random Forest</span><div class="pair-bars"><i style="width:95.4%"></i></div><b class="mini-v">0.752</b></div>
+            <div class="mini"><span>XGBoost (final)</span><div class="pair-bars"><i class="on" style="width:100%"></i></div><b class="mini-v">0.788</b></div>
+          </article>
+          <article>
+            <h3>Loss cost · validation error (MSE, lower is better)</h3>
+            <div class="mini"><span>Tweedie GLM</span><div class="pair-bars"><i style="width:100%"></i></div><b class="mini-v">324,175</b></div>
+            <div class="mini"><span>XGBoost Tweedie</span><div class="pair-bars"><i style="width:98.0%"></i></div><b class="mini-v">317,711</b></div>
+            <div class="mini"><span>Stacking (final)</span><div class="pair-bars"><i class="on" style="width:97.6%"></i></div><b class="mini-v">316,465</b></div>
+          </article>
+        </div>
+        <details class="more-results">
+          <summary>See all model results</summary>
+          <div class="table-wrap">
+            <table>
+              <caption>Claim cost: validation MSE (lower is better)</caption>
+              <thead><tr><th>Model</th><th>Features</th><th>LC</th><th>HALC</th></tr></thead>
+              <tbody>
+                <tr><td>Tweedie GLM (baseline)</td><td>21</td><td>324,174.59</td><td>1,026,098.61</td></tr>
+                <tr><td>XGBoost Tweedie</td><td>21</td><td>317,710.70</td><td>1,009,443.46</td></tr>
+                <tr><td>LightGBM Tweedie</td><td>21</td><td>317,852.36</td><td>1,008,615.96</td></tr>
+                <tr><td>Regularized LightGBM</td><td>26</td><td>316,611.59</td><td>1,007,284.58</td></tr>
+                <tr class="best"><td>Stacking ensemble (final)</td><td>26</td><td>316,465.41</td><td>1,005,405.23</td></tr>
+                <tr><td>Two-stage model (rejected)</td><td>21</td><td>360,421.99</td><td>1,197,159.79</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <caption>Claim status: validation ROC-AUC (higher is better)</caption>
+              <thead><tr><th>Model</th><th>Features</th><th>ROC-AUC</th></tr></thead>
+              <tbody>
+                <tr><td>Logistic regression (baseline)</td><td>21</td><td>0.6965</td></tr>
+                <tr><td>Random Forest</td><td>21</td><td>0.7521</td></tr>
+                <tr><td>XGBoost, grid-searched</td><td>21</td><td>0.7855</td></tr>
+                <tr class="best"><td>XGBoost, regularized (final)</td><td>26</td><td>0.7884</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">Figures are from the notebook's saved outputs. The baselines used 21 features and the final models 26, so the gains reflect both the models and the added features. The Tweedie variance power was tuned to 1.3 for LC and 1.4 for HALC.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="cs tint">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <p class="num">What the models revealed</p>
+          <h2>Loyalty outranked the vehicle</h2>
+          <p>SHAP values show how much each feature moves a model's predictions. Across all three targets the same story came through: policy duration was the strongest driver, and cancellation history and premium came next. Horsepower, fuel type and vehicle type barely mattered.</p>
+        </div>
+        <div class="cs-split chart-split">
+          <figure class="cs-photo chart"><img src="../assets/img/case-studies/insurance/shap_importance_lc.jpg" alt="SHAP feature importance for the loss cost model, led by policy duration, cancellation rate and net premium" loading="lazy"><figcaption>What drives the loss cost model (SHAP importance)</figcaption></figure>
+          <div>
+            <div class="cs-stats cs-stats-2 compact">
+              <div><b>22.4%</b><span>claim rate in a policy's first year</span></div>
+              <div><b>3.3%</b><span>for policies held 10 years or more</span></div>
+            </div>
+            <p style="margin-top:16px">First-year policies claimed almost seven times as often. Cancellation history followed a U-shape: customers with a few past cancellations claimed least (5.5–6.1%), those with none sat higher (13.1%), and the small group with many cancellations was riskiest (27.5%, across only 229 policies).</p>
+          </div>
+        </div>
+        <figure class="cs-photo chart"><img src="../assets/img/case-studies/insurance/policy_duration_analysis.jpg" alt="Average loss cost, HALC and claim rate falling as policy duration increases" loading="lazy"><figcaption>Loss cost, HALC and claim rate by how long the policy has been held</figcaption></figure>
+        <p class="concept-note">These are predictive patterns in this dataset, not causes. Long-tenure customers may be safer for reasons the data doesn't capture, such as how much they drive.</p>
+      </div>
+    </section>
+
+    <section class="cs">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <p class="num">From predictions to decisions</p>
+          <h2>Where an insurer should look first</h2>
+          <p>Model scores only help if someone can act on them. We added two business views on top of the predictions.</p>
+          <h3 class="sub">Premium adequacy</h3>
+          <p>Comparing historically adjusted losses with premium in each price band showed two bands standing out: <strong>$0–200 and $400–600</strong>, with ratios of 0.45 and 0.44 against 0.28–0.36 elsewhere. They're the first candidates for a pricing review.</p>
+        </div>
+        <figure class="cs-photo chart"><img src="../assets/img/case-studies/insurance/premium_band_loss_ratio.jpg" alt="Loss cost and HALC relative to premium by premium band, highest in the $0–200 and $400–600 bands" loading="lazy"><figcaption>Losses relative to premium, by premium band. The 0.3 and 0.5 lines were set by the team for illustration, not industry benchmarks, and the ratios compare bands rather than measure profitability.</figcaption></figure>
+        <div class="cs-narrow" style="margin-top:28px">
+          <h3 class="sub">Customer risk segments</h3>
+          <p>K-means clustering grouped policyholders into four segments with distinct risk profiles, each suggesting a different action.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Segment</th><th>Policies</th><th>Claim rate</th><th>Avg loss cost</th><th>Avg premium</th><th>Suggested focus</th></tr></thead>
+            <tbody>
+              <tr><td>C0 · Higher risk, younger</td><td>13,881</td><td>14.3%</td><td>$89.4</td><td>$361</td><td>Pricing and underwriting review</td></tr>
+              <tr><td>C1 · Medium risk, older</td><td>17,548</td><td>11.7%</td><td>$64.1</td><td>$326</td><td>Premium adequacy review</td></tr>
+              <tr><td>C2 · Low risk, low premium</td><td>2,557</td><td>4.2%</td><td>$23.1</td><td>$146</td><td>Retention</td></tr>
+              <tr><td>C3 · Low risk, long tenure</td><td>5,489</td><td>5.1%</td><td>$22.5</td><td>$301</td><td>Retention and loyalty offers</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pairs" style="margin-top:26px">
+          <div class="pair"><p class="from">First-year policies claim far more often</p><span class="arrow" aria-hidden="true"></span><p class="to">Use policy duration as a renewal and underwriting signal; target long-tenure, low-risk customers for retention</p></div>
+          <div class="pair"><p class="from">A small group with very high cancellation rates is riskiest</p><span class="arrow" aria-hidden="true"></span><p class="to">Flag it for manual review, keeping in mind how small it is</p></div>
+          <div class="pair"><p class="from">Two premium bands carry high losses for their price</p><span class="arrow" aria-hidden="true"></span><p class="to">Start any pricing review there, not with portfolio-wide changes</p></div>
+          <div class="pair"><p class="from">Predictions alone are hard to justify</p><span class="arrow" aria-hidden="true"></span><p class="to">Keep SHAP and segment views beside the scores, so pricing decisions can be explained</p></div>
+        </div>
+        <p class="small" style="margin-top:14px;max-width:760px">These are diagnostic recommendations from our analysis, not outcomes achieved by an insurer. Any pricing change would need actuarial and regulatory review first.</p>
+      </div>
+    </section>
+
+    <section class="cs tint">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <p class="num">The showcase</p>
+          <h2>1st place at the MSBA Showcase</h2>
+          <p>We presented this work as a poster at the USC Marshall MSBA Showcase for DSO 530: Applied Modern Statistical Learning Methods, and placed first.</p>
+        </div>
+        <div class="cs-split chart-split showcase-pair"><figure class="cs-photo" style="margin:0"><img src="../assets/img/case-studies/insurance/team-showcase.jpg" alt="The six team members presenting at the MSBA Showcase, with the project poster on the screens behind them" loading="lazy" style="aspect-ratio:4/3;object-fit:cover;object-position:50% 60%"><figcaption>Presenting our work at the MSBA Showcase</figcaption></figure><figure class="cs-photo chart" style="margin:0"><a href="../viewer.html?doc=assets%2Fdocs%2Finsurance-poster.pdf&amp;title=Insurance+Loss+Analytics%3A+showcase+poster&amp;back=case-studies%2Finsurance-loss-analytics.html" class="poster-link"><img src="../assets/img/case-studies/insurance/poster.jpg" alt="The team's showcase poster: Optimizing Premium Pricing, Predictive Analytics for Insurance Loss" loading="lazy"></a><figcaption>Our showcase poster. Open it full size with View Poster.</figcaption></figure></div>
+        <p class="credits"><strong>Team:</strong> Aditi Attavar, Richa Desai, Trevor Shepherd, Islam Sultan, Jiaying (Amira) Wang and Yuqi Zhang<br><strong>Faculty guidance:</strong> Professor Paromita Dubey and Professor Mladen Kolar</p>
       </div>
     </section>
 
     <section class="cs cs-end">
       <div class="wrap">
-        <div class="cs-actions">
-          <a class="btn primary" href="https://github.com/AditiAttavar28/Insurance-Loss-Analytics" target="_blank" rel="noopener">View on GitHub</a>
-          <a class="btn" href="../viewer.html?doc=assets%2Fdocs%2Finsurance-loss-report.pdf&amp;title=Insurance+Loss+Analytics%3A+final+report&amp;back=case-studies%2Finsurance-loss-analytics.html">View Report</a>
-          <a class="btn" href="data-analytics.html">Back to the collection</a>
+        <div class="cs-narrow" style="margin-inline:auto">
+          <p class="num">What it showed</p>
+          <h2>The best model is the one you can explain</h2>
+          <p>Gradient boosting with Tweedie loss beat the classic GLM, but the bigger lesson was in the explanations. The most useful thing for an insurer wasn't a slightly lower error. It was learning that customer history mattered more than the vehicle, and seeing where pricing looked out of line.</p>
+          <p class="small">Limits worth knowing: the validation split was random rather than time-based, there was no mileage or exposure data, and the segment analysis is descriptive. Next steps would be a time-based holdout, exposure data and a fairness review before any real use.</p>
+          <div class="cs-actions">
+            <a class="btn primary" href="https://github.com/AditiAttavar28/Insurance-Loss-Analytics" target="_blank" rel="noopener">View on GitHub</a>
+            <a class="btn" href="../viewer.html?doc=assets%2Fdocs%2Finsurance-loss-report.pdf&amp;title=Insurance+Loss+Analytics%3A+final+report&amp;back=case-studies%2Finsurance-loss-analytics.html">View Report</a>
+            <a class="btn" href="../viewer.html?doc=assets%2Fdocs%2Finsurance-poster.pdf&amp;title=Insurance+Loss+Analytics%3A+showcase+poster&amp;back=case-studies%2Finsurance-loss-analytics.html">View Poster</a>
+            <a class="btn" href="data-analytics.html">Back to the collection</a>
+          </div>
         </div>
       </div>
     </section>

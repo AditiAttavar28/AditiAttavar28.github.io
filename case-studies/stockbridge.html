@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>StockBridge · Aditi Attavar</title>
-  <meta name="claude:search" content="A short product case study page about StockBridge, an AI agent that turns unstructured brand stock lists into marketplace listing updates with a human approving every change. Readers see the problem, what was built, the key product decision and an award note. Black background with magenta accents.">
-  <meta name="description" content="StockBridge: an AI agent that matches messy stock lists to listings on Amazon, Walmart and eBay, with a person approving every change.">
+  <meta name="claude:search" content="A product case study page about StockBridge, an AI agent prototype for online resellers. Readers see the third-place award, the stock-list problem with example messy rows, a six-step workflow, where rules, AI, code and people each take a role, prototype test results of 290 of 400 lines matched, the prototype tabs, product decisions, a team photo and next steps. Deep petrol and mint colours, part of a personal portfolio.">
+  <meta name="description" content="StockBridge: an AI agent prototype that turns a brand's messy weekly stock list into approved quantity updates for Amazon, Walmart and eBay. 3rd Place — USC Marshall AI Product Showdown.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/case-study.css">
+  <link rel="stylesheet" href="../assets/css/themes.css">
 </head>
-<body class="dp">
+<body class="dp theme-stockbridge">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -33,13 +34,16 @@
         <a class="cs-back" href="ai-product.html">← AI Product</a>
         <div class="cs-hero-grid">
           <div>
-            <p class="award-chip">3rd place · USC Marshall AI Product Showdown</p>
-            <h1>An AI agent for inventory, with a human holding the final say</h1>
-            <p class="cs-dek">Resellers retype messy brand stock lists into Amazon, Walmart and eBay every week. StockBridge does the matching, and a person still approves every change.</p>
-            <p class="cs-meta">Group project · USC Marshall AI Product Showdown · 2026</p>
+            <p class="award-chip">3rd Place — USC Marshall AI Product Showdown</p>
+            <h1>One messy stock list. Three marketplaces. What could possibly go wrong?</h1>
+            <p class="cs-dek">Every week, online resellers turn a brand's untidy stock list into the right quantities on Amazon, Walmart and eBay, mostly by hand. StockBridge is the AI agent we built to do that cleanup, while a person stays in control of every change.</p>
+            <p class="cs-meta">Group project · Team of four · Built in about two days · Marshall Product Club, USC · October 2026</p>
+            <div class="cs-actions" style="margin-top:18px;justify-content:flex-start">
+              <a class="btn primary" href="https://claude.ai/artifact/7gi8HWK4peXmKe6dXKT1cR" target="_blank" rel="noopener">Explore Prototype</a>
+            </div>
           </div>
-          <figure class="cs-hero-img" style="aspect-ratio:16/10">
-            <img src="../assets/img/insights/stockbridge.svg" alt="Illustration of a stock list flowing through an agent into marketplace listings, each with an approval dot" width="1280" height="800">
+          <figure class="cs-hero-img chart-cover">
+            <img src="../assets/img/projects/stockbridge-cover.jpg" alt="Illustration of a messy stock list crossing a bridge to three tidy marketplace updates, two approved and one waiting for a person" width="1600" height="1000">
           </figure>
         </div>
         <p class="my-contribution"><strong>My contribution:</strong> I led the build.</p>
@@ -50,13 +54,99 @@
       <div class="wrap">
         <div class="cs-narrow">
           <p class="num">The problem</p>
-          <h2>Every brand formats its list differently. Every marketplace needs its own update.</h2>
-          <p>Distributors receive stock updates from brands as unstructured lists, then update the same products across several marketplaces by hand. The work is repetitive, slow and easy to get wrong at scale.</p>
+          <h2>The stock list arrives every week. The mistakes show up as cancelled orders.</h2>
+          <p>Resellers buy from brands and sell on several marketplaces at once. Each week the brand sends a list of what it can supply, and someone on the reseller's team has to clean it up, match every line to their own catalog, work out how much they can safely sell, and update the quantity on each channel.</p>
+          <p>It's slow and repetitive, and one wrong number is expensive: list more than you have and you oversell, which means cancelled orders.</p>
+        </div>
+        <div class="table-wrap" style="margin-top:22px">
+          <table>
+            <thead><tr><th>Item #</th><th>UPC</th><th>Avail qty</th><th>Unit cost</th><th>Status</th><th>What makes it hard</th></tr></thead>
+            <tbody>
+              <tr><td>DW-5030-1A</td><td>79767117023</td><td>18 pcs</td><td>$96.07</td><td></td><td>The UPC lost its leading zero; quantity is text</td></tr>
+              <tr><td>DW-5600BB-1A</td><td>0-79767-13252-1</td><td>24</td><td>95.67</td><td></td><td>Same UPC format, written with dashes</td></tr>
+              <tr><td><i>(blank)</i></td><td><i>(blank)</i></td><td>12</td><td>$99.17</td><td></td><td>Only a description: "G-SHOCK SOLAR ANLG-DGTL RSN WATCH BLK"</td></tr>
+              <tr><td>G-9300-7</td><td>079767171100</td><td>0</td><td>43.37</td><td>B/O</td><td>On backorder until 11/13, nothing to list yet</td></tr>
+              <tr><td>GBD-300-8A</td><td>079767158842</td><td>6</td><td>60.77</td><td>DISC</td><td>Discontinued: sell through, don't reorder</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small" style="margin-top:10px">Rows from the sample brand list inside our prototype (synthetic quantities and prices).</p>
+      </div>
+    </section>
+
+    <section class="cs">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <p class="num">What StockBridge does</p>
+          <h2>The bridge between a brand's list and your sales channels</h2>
+          <p>StockBridge reads the weekly list and turns it into ready-to-approve quantity changes, with a person signing off before anything moves.</p>
+        </div>
+        <ol class="cs-steps six">
+          <li><b>1</b><h3>Read the list</h3><p>Finds the header row and cleans up the values: "18 pcs", "$96.07", UPCs with dashes or missing zeros.</p></li>
+          <li><b>2</b><h3>Match to the catalog</h3><p>Links every line to the reseller's own products. Lines it can't place with confidence are flagged, not guessed.</p></li>
+          <li><b>3</b><h3>Work out what's safe to sell</h3><p>Accepts no more than was ordered, keeps a store reserve and a safety buffer, and treats backorders and discontinued items differently.</p></li>
+          <li><b>4</b><h3>Split across channels</h3><p>Allocates the sellable quantity across Amazon, Walmart and eBay based on each product's sales history.</p></li>
+          <li><b>5</b><h3>A person approves</h3><p>Every change waits in a review queue, with the reason for each flag, until someone signs it off.</p></li>
+          <li><b>6</b><h3>Track and reorder</h3><p>A dashboard follows stock as it sells, forecasts demand and recommends what to reorder.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="cs tint">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <p class="num">Where AI adds value</p>
+          <h2>The smartest AI decision was knowing when not to use AI</h2>
+          <p>We didn't hand every step to a language model. Each job went to whatever could do it most reliably, and AI was saved for the part that genuinely needs judgement.</p>
+        </div>
+        <div class="sides">
+          <article><h3>Rules handle the clear matches</h3><p>An exact UPC or a model code, even written with different spacing or dashes, is matched by plain rules. It's fast, cheap and gives the same answer every time.</p></article>
+          <article><h3>Claude handles the ambiguous lines</h3><p>When a line has only a vague description, or is close to more than one product, Claude helps interpret it. It only steps in where the rules can't decide.</p></article>
+          <article><h3>Code does the arithmetic</h3><p>Reserves, buffers and channel splits are ordinary calculations. Keeping them in code means every number can be traced and checked.</p></article>
+          <article><h3>A person makes the final call</h3><p>Uncertain matches go to review, and nothing changes on a marketplace without approval. One bad match can't quietly spread across hundreds of listings.</p></article>
+        </div>
+        <p class="concept-note">The goal wasn't to remove the person. It was to remove the retyping, so their time goes to the handful of lines that actually need a decision.</p>
+      </div>
+    </section>
+
+    <section class="cs">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <p class="num">Testing the prototype</p>
+          <h2>290 lines matched. 110 handed to a person, on purpose.</h2>
+          <p>We tested StockBridge on a deliberately messy, synthetic stock list of 400 lines. It matched 290 automatically and flagged the other 110 for human review instead of guessing.</p>
         </div>
         <div class="cs-stats">
-          <div><b>3</b><span>marketplaces updated from one stock list</span></div>
-          <div><b>~50%</b><span>projected cut in weekly manual effort</span></div>
-          <div><b>3rd</b><span>place, USC Marshall AI Product Showdown</span></div>
+          <div><b>400</b><span>lines in the synthetic test list</span></div>
+          <div><b>290</b><span>matched automatically</span></div>
+          <div><b>72.5%</b><span>of lines matched without help</span></div>
+          <div><b>110</b><span>flagged for human review</span></div>
+        </div>
+        <div class="sb-split" role="img" aria-label="Bar showing 290 of 400 lines matched automatically and 110 flagged for review">
+          <i style="width:72.5%"><span>290 matched</span></i><i><span>110 to review</span></i>
+        </div>
+        <p class="small" style="max-width:760px">These are prototype results on synthetic data, not a production deployment. 72.5% is the share of lines the agent matched on its own; we didn't measure whether every one of those matches was correct.</p>
+      </div>
+    </section>
+
+    <section class="cs tint">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <p class="num">The prototype</p>
+          <h2>Inside the prototype</h2>
+          <p>The prototype runs in the browser on sample data for a reseller of Casio products, from the weekly order to the approved updates.</p>
+        </div>
+        <figure class="cs-photo chart sb-shot"><img src="../assets/img/case-studies/stockbridge/my-stock.jpg" class="zoomable" tabindex="0" role="button" title="Click to enlarge" alt="StockBridge My stock dashboard: 1,000 units on hand, about 20 days of stock at today's pace, 1,472 units sold in the last 30 days, and a breakdown of where stock sits across the store, held back, Amazon, Walmart and eBay" loading="lazy" width="1800" height="876"><figcaption><b>My stock.</b> The reseller's dashboard: how much is on hand, how long it will last, and where every unit sits, from the store to each marketplace.</figcaption></figure>
+        <figure class="cs-photo chart sb-shot"><img src="../assets/img/case-studies/stockbridge/order.jpg" class="zoomable" tabindex="0" role="button" title="Click to enlarge" alt="StockBridge Order page: the 400-line sample brand list with what the brand has, what you have, recent sales, days of stock left, a suggested quantity and a Why? button on each line, and items not in the catalog marked New to you" loading="lazy" width="1800" height="983"><figcaption><b>Order.</b> The brand's 400-line list, checked against your stock and recent sales. Each line gets a suggested quantity with a "Why?" behind it, and items not in your catalog are marked as new.</figcaption></figure>
+        <figure class="cs-photo chart sb-shot"><img src="../assets/img/case-studies/stockbridge/forecast.jpg" class="zoomable" tabindex="0" role="button" title="Click to enlarge" alt="StockBridge Forecast page: 5,182 units likely in the next 12 weeks, expected revenue, the busiest week and a weekly chart of actual and forecast units with festival windows shaded" loading="lazy" width="1800" height="1015"><figcaption><b>Forecast.</b> Expected demand for the coming weeks, with festival peaks learned from the sample sales history and a likely range around each week.</figcaption></figure>
+        <div class="sides three" style="margin-top:22px">
+          <article><h3>Run StockBridge</h3><p>When a delivery arrives, StockBridge checks it against the order, matches every line and works out what's safe to sell.</p></article>
+          <article><h3>Review</h3><p>Every flagged line with its reason: unclear match, new item, cost change, backorder or discontinued.</p></article>
+          <article><h3>Results</h3><p>The approved quantities for Amazon, Walmart and eBay, compared with today.</p></article>
+        </div>
+        <p class="concept-note">A prototype, not a live system. Product names and UPCs for 67 real Casio products come from Best Buy's open product data; every other product, quantity and sale is synthetic. Orders and marketplace updates are simulated, and nothing is sent to Amazon, Walmart or eBay.</p>
+        <div class="cs-actions" style="margin-top:18px;justify-content:flex-start">
+          <a class="btn primary" href="https://claude.ai/artifact/7gi8HWK4peXmKe6dXKT1cR" target="_blank" rel="noopener">Explore Prototype</a>
         </div>
       </div>
     </section>
@@ -64,26 +154,53 @@
     <section class="cs">
       <div class="wrap">
         <div class="cs-narrow">
-          <p class="num">What we built</p>
-          <h2>From a messy list to ready-to-approve listing changes</h2>
-          <p>An agent built with Claude matches unstructured stock lists to the seller's products and prepares listing updates for Amazon, Walmart and eBay, automating the workflow from reading the list to preparing the changes.</p>
+          <p class="num">Product thinking</p>
+          <h2>The decisions behind the demo</h2>
+        </div>
+        <div class="pairs">
+          <div class="pair"><p class="from">Start from a real chore</p><span class="arrow" aria-hidden="true"></span><p class="to">A weekly task every reseller recognises, with a clear cost when it goes wrong</p></div>
+          <div class="pair"><p class="from">Follow the reseller's workflow</p><span class="arrow" aria-hidden="true"></span><p class="to">The product moves in the order the work already happens: list, match, calculate, split, approve</p></div>
+          <div class="pair"><p class="from">Automate the volume, not the judgement</p><span class="arrow" aria-hidden="true"></span><p class="to">Rules and code take the routine lines; people take the uncertain ones</p></div>
+          <div class="pair"><p class="from">Make uncertainty visible</p><span class="arrow" aria-hidden="true"></span><p class="to">Every flag says why it was raised, so review is quick rather than a second round of detective work</p></div>
+          <div class="pair"><p class="from">Keep the story simple</p><span class="arrow" aria-hidden="true"></span><p class="to">We kept cutting the pitch until it could be explained in a few minutes</p></div>
         </div>
       </div>
     </section>
 
-    <section class="cs tint cs-end">
+    <section class="cs tint">
+      <div class="wrap">
+        <div class="cs-split chart-split showcase-pair">
+          <figure class="cs-photo" style="margin:0"><img src="../assets/img/case-studies/stockbridge-team.jpg" alt="The StockBridge team at the USC Marshall AI Product Showdown" loading="lazy" style="aspect-ratio:4/3;object-fit:cover"><figcaption>At the USC Marshall AI Product Showdown</figcaption></figure>
+          <div>
+            <p class="num">The showdown</p>
+            <h2>Two days, a lot of debugging, third place</h2>
+            <p>We had about two days to go from an idea to a working prototype and a pitch. We built the prototype with Claude, which meant constant experimenting, fixing what broke, and making product calls quickly: what to build, what to leave out, and how to explain it in a few minutes. Seeing it work in the final demo, and placing 3rd, made the weekend worth it.</p>
+            <p class="credits"><strong>Team The Prompt Co.:</strong> Aditi Attavar, Parth Chavan, Mayank Pandey and Sanath Tripura Keshavanath<br><strong>Thanks to</strong> the Marshall Product Club for organising the event, and to the judges, including Amanda Pace and Gordon Ho, for their time and feedback.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs cs-end">
       <div class="wrap">
         <div class="cs-narrow" style="margin-inline:auto">
-          <p class="num">The product decision that mattered</p>
-          <h2>Automate the volume, not the judgement</h2>
-          <p>Nothing goes live without the seller's sign-off on each change. Automation handles the volume; a person catches the one bad match before it spreads across hundreds of listings.</p>
-          <p class="note">The effort reduction is a projection, not a measured result.</p>
+          <p class="num">What's next</p>
+          <h2>From a convincing demo to a tool a reseller can trust</h2>
+          <p>These are proposed next steps, not features that exist today:</p>
+          <ul class="verdict-list plain" style="text-align:left;display:inline-block;margin:0 auto 8px">
+            <li>Connect live to Amazon, Walmart and eBay so approved updates flow through automatically.</li>
+            <li>Test it on real stock lists from real resellers.</li>
+            <li>Measure matching accuracy and time saved on real data, not just the match rate.</li>
+            <li>Improve how exceptions are handled, and sharpen the demand forecast.</li>
+          </ul>
           <div class="cs-actions">
+            <a class="btn primary" href="https://claude.ai/artifact/7gi8HWK4peXmKe6dXKT1cR" target="_blank" rel="noopener">Explore Prototype</a>
             <a class="btn" href="ai-product.html">Back to AI Product</a>
           </div>
         </div>
       </div>
     </section>
+
   </main>
 
   <footer class="site-footer">
@@ -93,5 +210,21 @@
     </div>
   </footer>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot">
+    <button type="button" class="lightbox-close" aria-label="Close">×</button>
+    <img alt="">
+  </dialog>
+  <script>
+  (function () {
+    var d = document.getElementById("lightbox"), big = d.querySelector("img");
+    function open(img) { big.src = img.src; big.alt = img.alt; d.showModal(); }
+    document.querySelectorAll("img.zoomable").forEach(function (img) {
+      img.addEventListener("click", function () { open(img); });
+      img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(img); } });
+    });
+    d.addEventListener("click", function () { d.close(); });
+  })();
+  </script>
 </body>
 </html>

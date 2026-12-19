@@ -4,21 +4,28 @@
     "show": true,
     "collection": true,
     "title": "Business Intelligence & Data Analytics",
-    "subtitle": "Cross-Industry Analytics, Visualisation & Decision-Making",
+    "subtitle": "Different Industries. Better Questions. Informed Decisions.",
     "category": "Data Analytics",
     "type": "Collection",
-    "hook": "Different industries, the same habit: start with a business question, then find out what the data actually supports. Insurance risk, talent pricing, city construction and national income.",
+    "hook": "Four very different datasets: insurance policies, an agency's bookings, a city's building permits and seventy countries' economies. Each project starts with a decision someone has to make, then works out what the data can and can't support.",
     "tags": [
       "Predictive modelling",
+      "Statistical analysis",
       "SQL",
-      "Dashboards",
-      "Statistical analysis"
+      "Business intelligence",
+      "Data visualisation"
     ],
     "cta": "Explore projects →",
     "page": "case-studies/data-analytics.html",
     "image": "assets/img/covers/data-analytics.jpg",
     "imageFit": "cover",
-    "imageAlt": "Collage of project charts: an LA permit map, insurance loss charts by policy duration, an entertainer revenue Pareto chart and a CO2 versus GDP scatterplot"
+    "imageAlt": "Illustration of a magnifying lens over scattered data points, revealing a clear pattern inside the lens",
+    "cardHook": "From insurance risk to urban investment: how data reveals unexpected patterns and informs better decisions.",
+    "cardTags": [
+      "Predictive modelling",
+      "SQL",
+      "Statistical analysis"
+    ]
   },
   {
     "id": "marketing-analytics",
@@ -40,7 +47,13 @@
     "image": "assets/img/covers/marketing-analytics.jpg",
     "imageAlt": "Collage of a pink Dyson Airwrap, a rose-gold MacBook, and the IPSY, Sony Pictures, Sephora and Trader Joe's logos",
     "imageFit": "cover",
-    "links": []
+    "links": [],
+    "cardHook": "Why people trust a brand and still don't buy, and which trade-offs they'll accept. Interviews, surveys and conjoint analysis.",
+    "cardTags": [
+      "Consumer research",
+      "Conjoint analysis",
+      "Experimentation"
+    ]
   },
   {
     "id": "digital-platforms",
@@ -61,7 +74,13 @@
     "page": "case-studies/digital-platforms.html",
     "image": "assets/img/covers/digital-platforms.jpg",
     "imageFit": "cover",
-    "imageAlt": "Collage of the Spotify Backstage app mockup beside Codecademy, Salesforce and IPSY name tiles"
+    "imageAlt": "Collage of the Spotify Backstage app mockup beside Codecademy, Salesforce and IPSY name tiles",
+    "cardHook": "Where does a platform's value really sit? Codecademy, Salesforce and IPSY taken apart, then a new business model for Spotify.",
+    "cardTags": [
+      "Platform strategy",
+      "Business model design",
+      "Monetization"
+    ]
   },
   {
     "id": "ai-product",
@@ -82,7 +101,13 @@
     "page": "case-studies/ai-product.html",
     "image": "assets/img/covers/ai-product.jpg",
     "imageFit": "cover",
-    "imageAlt": "Illustrations of StockBridge (a stock list flowing into marketplace listings) and Clarity (scattered notifications becoming one prioritized list)"
+    "imageAlt": "Illustration of a tangled line passing through a simple app screen and coming out as a few clear steps",
+    "cardHook": "Two AI products that start with a real person's friction, then ask where AI genuinely helps.",
+    "cardTags": [
+      "AI product design",
+      "User research",
+      "Prototyping"
+    ]
   },
   {
     "id": "macbook-conjoint",
@@ -117,7 +142,8 @@
         "viewerTitle": "MacBook conjoint study: full report"
       }
     ],
-    "hubGroup": "research"
+    "hubGroup": "research",
+    "theme": "apple"
   },
   {
     "id": "consumer-insights",
@@ -164,7 +190,8 @@
         "note": "Loyalty"
       }
     ],
-    "hubGroup": "research"
+    "hubGroup": "research",
+    "theme": "insights"
   },
   {
     "id": "dyson-airwrap",
@@ -201,7 +228,8 @@
     "featured": true,
     "metaLabel": "Consumer Insights · Mixed-Methods Research",
     "flag": "Flagship case study",
-    "hubGroup": "research"
+    "hubGroup": "research",
+    "theme": "dyson"
   },
   {
     "id": "social-media-campaign",
@@ -238,7 +266,8 @@
     "hubImage": "assets/img/covers/social-deck.jpg",
     "hubImageAlt": "Title slide of the team's deck: The Case of the Missing Engagement, MSMKT Case Competition 2025",
     "hub": "marketing-analytics",
-    "hubGroup": "strategy"
+    "hubGroup": "strategy",
+    "theme": "social"
   },
   {
     "id": "ditch-it-red-cross",
@@ -273,7 +302,8 @@
       }
     ],
     "hub": "marketing-analytics",
-    "hubGroup": "strategy"
+    "hubGroup": "strategy",
+    "theme": "redcross"
   },
   {
     "id": "platform-studies",
@@ -312,7 +342,8 @@
       }
     ],
     "image": "assets/img/covers/codecademy.jpg",
-    "imageFit": "cover"
+    "imageFit": "cover",
+    "theme": "platforms"
   },
   {
     "id": "spotify-backstage",
@@ -348,7 +379,8 @@
         "icon": "report",
         "viewerTitle": "Spotify Backstage: proposal deck"
       }
-    ]
+    ],
+    "theme": "backstage"
   },
   {
     "id": "stockbridge",
@@ -357,31 +389,38 @@
     "category": "Product",
     "type": "Project",
     "year": "2026",
-    "badge": "3rd place, AI Product Showdown",
-    "hook": "Resellers retype messy brand stock lists into Amazon, Walmart and eBay every week. We built an AI agent to do the matching, and made sure a person still approves every change.",
+    "badge": "3rd Place — USC Marshall AI Product Showdown",
+    "hook": "One messy stock list, three marketplaces. We built an AI agent that turns a brand's weekly list into ready-to-approve quantities for Amazon, Walmart and eBay, with a person signing off every change.",
     "tags": [
       "Claude",
       "AI agents",
       "Workflow automation",
       "Human-in-the-loop design"
     ],
-    "links": [],
+    "links": [
+      {
+        "label": "Explore Prototype",
+        "url": "https://claude.ai/artifact/7gi8HWK4peXmKe6dXKT1cR",
+        "card": true,
+        "icon": "demo"
+      }
+    ],
     "detail": {
       "headline": "An AI agent for inventory, with a human holding the final say.",
       "team": "I led the build.",
       "overview": "Distributors receive stock updates from brands as unstructured lists, then update the same products across several marketplaces by hand. StockBridge automates that workflow end to end, from reading the list to preparing listing changes.",
       "stats": [
         {
-          "value": "3rd",
-          "label": "place, USC Marshall AI Product Showdown"
+          "value": "3rd Place",
+          "label": "USC Marshall AI Product Showdown"
         },
         {
-          "value": "3",
-          "label": "marketplaces updated from one stock list"
+          "value": "290 of 400",
+          "label": "lines matched automatically in prototype testing"
         },
         {
-          "value": "~50%",
-          "label": "projected cut in weekly manual effort"
+          "value": "110",
+          "label": "flagged for human review instead of guessed"
         }
       ],
       "sections": [
@@ -400,13 +439,14 @@
       ]
     },
     "group": true,
-    "image": "assets/img/insights/stockbridge.svg",
-    "imageAlt": "Illustration of a stock list flowing through an agent into marketplace listings, each with an approval dot",
+    "image": "assets/img/projects/stockbridge-cover.jpg",
+    "imageAlt": "Illustration of a messy stock list crossing a bridge to three tidy marketplace updates, two approved and one waiting for a person",
     "imageFit": "cover",
     "hub": "ai-product",
     "featured": true,
     "page": "case-studies/stockbridge.html",
-    "cta": "View project"
+    "cta": "View project",
+    "theme": "stockbridge"
   },
   {
     "id": "clarity",
@@ -414,18 +454,29 @@
     "title": "Clarity, an AI Productivity Assistant",
     "category": "Product",
     "type": "Case Study",
-    "year": "2024",
-    "badge": "Semi-finalist of 36 teams",
-    "hook": "When every app says 'urgent', nothing is. More than 50 user interviews shaped a prototype that turns scattered updates into one prioritized list.",
+    "badge": "Semi-finalist — Global MSBA AI Case Competition",
+    "hook": "When every app says 'urgent', nothing is. Clarity reads students' emails, course updates and chats, summarises them, and turns them into one prioritised list you can talk to.",
     "tags": [
-      "Figma",
-      "User research",
+      "AI product design",
+      "NLP concepts",
       "Product requirements",
-      "AI product design"
+      "Figma"
     ],
     "repo": "AditiAttavar28/AI_Workflow_Automation_Clarity",
-    "demo": "https://www.figma.com/make/U5UEMWnrS4piR6Nuujgizk/Clarity-App?node-id=0-1&t=dHBosWcq8cCtWlSO-1",
-    "links": [],
+    "links": [
+      {
+        "label": "Explore Prototype",
+        "url": "https://www.figma.com/make/U5UEMWnrS4piR6Nuujgizk/Clarity-App?node-id=0-1&t=dHBosWcq8cCtWlSO-1",
+        "card": true,
+        "icon": "demo"
+      },
+      {
+        "label": "View PRD",
+        "url": "assets/docs/clarity-prd.pdf",
+        "icon": "report",
+        "viewerTitle": "Clarity: product requirements document"
+      }
+    ],
     "detail": {
       "headline": "Designing for scarce attention.",
       "team": "I led the team of six and defined the product requirements.",
@@ -460,13 +511,14 @@
       ]
     },
     "group": true,
-    "image": "assets/img/insights/clarity.svg",
-    "imageAlt": "Illustration of scattered notifications becoming a prioritized list on a phone",
+    "image": "assets/img/projects/clarity-cover.jpg",
+    "imageAlt": "Illustration of scattered notifications flowing into one short, prioritised list on a phone",
     "imageFit": "cover",
     "hub": "ai-product",
     "featured": true,
     "page": "case-studies/clarity.html",
-    "cta": "View case study"
+    "cta": "View case study",
+    "theme": "clarity"
   },
   {
     "id": "insurance-loss-analytics",
@@ -476,7 +528,7 @@
     "type": "Project",
     "year": "2026",
     "badge": "1st place, MSBA Showcase",
-    "hook": "Does your car predict your next insurance claim, or does your loyalty? Across 39,928 policies, how long someone had stayed with their insurer mattered more than anything about their vehicle.",
+    "hook": "What if the strongest clue to insurance risk isn't the car, but the person behind the policy? Across 39,928 policies, how long a customer had stayed with their insurer outranked every vehicle feature.",
     "tags": [
       "Python",
       "XGBoost",
@@ -485,15 +537,22 @@
       "Stacking ensemble",
       "SHAP"
     ],
-    "image": "assets/img/projects/insurance.jpg",
-    "imageAlt": "Charts showing loss cost and claim rate falling as policy duration increases",
+    "image": "assets/img/projects/insurance-cover.jpg",
+    "imageAlt": "Illustration of a car in front of a shield containing a falling risk line, beside a policy document",
     "repo": "AditiAttavar28/Insurance-Loss-Analytics",
     "links": [
       {
         "label": "View Report",
         "url": "assets/docs/insurance-loss-report.pdf",
+        "card": true,
         "icon": "report",
         "viewerTitle": "Insurance Loss Analytics: final report"
+      },
+      {
+        "label": "View Poster",
+        "url": "assets/docs/insurance-poster.pdf",
+        "icon": "doc",
+        "viewerTitle": "Insurance Loss Analytics: showcase poster"
       }
     ],
     "detail": {
@@ -560,7 +619,10 @@
     "featured": true,
     "metaLabel": "Insurance & Risk Analytics",
     "page": "case-studies/insurance-loss-analytics.html",
-    "cta": "View project"
+    "cta": "View project",
+    "imageFit": "cover",
+    "subtitle": "Predictive modelling, risk and underwriting",
+    "theme": "insurance"
   },
   {
     "id": "tuneworks",
@@ -568,17 +630,25 @@
     "title": "TuneWorks Pricing and Customer Analysis",
     "category": "Data Analytics",
     "type": "Case Study",
-    "hook": "An entertainment agency was charging some talent segments about 280% more than others. Its own booking database showed where the pricing stopped making sense.",
+    "hook": "When one act brings in a quarter of an agency's revenue, is that a success story or a business risk? 111 bookings showed how much rested on a few acts, agents and clients, and on one 32-day contract.",
     "tags": [
       "SQL",
-      "Tableau",
-      "Excel",
-      "Python"
+      "Python",
+      "Revenue analysis",
+      "Pricing analysis"
     ],
     "image": "assets/img/projects/tuneworks.jpg",
-    "imageAlt": "Pareto chart of revenue by entertainer with a cumulative percentage line",
+    "imageAlt": "Illustration of a stage under warm spotlights, framed by burgundy curtains",
     "repo": "AditiAttavar28/SQL_Databases_For_Business_Analytics",
-    "links": [],
+    "links": [
+      {
+        "label": "View Report",
+        "url": "assets/docs/tuneworks-report.pdf",
+        "card": true,
+        "icon": "report",
+        "viewerTitle": "TuneWorks: analysis report"
+      }
+    ],
     "detail": {
       "headline": "Reading an agency's bookings like a consultant.",
       "overview": "TuneWorks manages entertainers, agents and client bookings, and had never used its relational database to test its pricing or marketing. Acting as consultants, I explored the data with SQL and turned it into pricing and targeting recommendations.",
@@ -624,7 +694,10 @@
     "featured": true,
     "metaLabel": "Pricing & Customer Analytics",
     "page": "case-studies/tuneworks.html",
-    "cta": "View case study"
+    "cta": "View case study",
+    "subtitle": "Commercial analytics, pricing and revenue",
+    "imageFit": "cover",
+    "theme": "tuneworks"
   },
   {
     "id": "la-permits",
@@ -632,16 +705,15 @@
     "title": "Where LA's Construction Money Goes",
     "category": "Data Analytics",
     "type": "Project",
-    "hook": "The ZIP codes with the most building permits aren't where Los Angeles spends the most on construction. 177,704 permits, read in counts and in dollars.",
+    "hook": "The neighbourhood filing the most building permits isn't the one investing the most. Across 177,704 Los Angeles permits worth $22.93B, Porter Ranch led on count and Westchester on dollars.",
     "tags": [
       "Snowflake",
-      "Snowpark",
       "Python",
       "pandas",
       "Streamlit"
     ],
     "image": "assets/img/projects/la-permits.jpg",
-    "imageAlt": "Dashboard map of building permit locations across Los Angeles",
+    "imageAlt": "Illustration of a Los Angeles skyline at dusk with a tower crane and palm trees",
     "repo": "AditiAttavar28/LA-Permit-Data-Analysis",
     "links": [],
     "detail": {
@@ -709,7 +781,10 @@
     "featured": true,
     "metaLabel": "Urban Development · Business Intelligence",
     "page": "case-studies/la-permits.html",
-    "cta": "View project"
+    "cta": "View project",
+    "subtitle": "Geographic analysis and urban investment",
+    "imageFit": "cover",
+    "theme": "la"
   },
   {
     "id": "co2-gdp",
@@ -717,16 +792,15 @@
     "title": "CO₂ Emissions and GDP Per Capita",
     "category": "Data Analytics",
     "type": "Project",
-    "hook": "Richer countries emit more, but how strong is that link once you account for birth rates, poverty and renewables? A regression across 70 countries, and an honest look at where it breaks down.",
+    "hook": "Does a richer economy have to leave a bigger carbon footprint? Across 70 countries, emissions were the strongest predictor of income, but the countries the model got wrong were just as revealing.",
     "tags": [
       "Python",
-      "statsmodels",
-      "scikit-learn",
       "Regression",
-      "Tableau"
+      "Tableau",
+      "Statistical inference"
     ],
     "image": "assets/img/projects/co2-gdp.jpg",
-    "imageAlt": "Scatterplot of CO2 emissions per capita against GDP per capita",
+    "imageAlt": "Illustration of an industrial skyline with smoke beside wind turbines and trees",
     "repo": "AditiAttavar28/CO2-GDP-Regression-Analysis",
     "links": [],
     "detail": {
@@ -786,6 +860,9 @@
     "featured": true,
     "metaLabel": "Environment & Economics · Statistical Modelling",
     "page": "case-studies/co2-gdp.html",
-    "cta": "View project"
+    "cta": "View project",
+    "subtitle": "Statistical reasoning and sustainability",
+    "imageFit": "cover",
+    "theme": "co2"
   }
 ]

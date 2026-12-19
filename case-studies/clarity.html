@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clarity, an AI productivity assistant · Aditi Attavar</title>
-  <meta name="claude:search" content="A short product case study page about Clarity, an AI productivity assistant concept for students designed in Figma for a global MSBA AI case competition. Readers see the problem, user interviews, three features, the team lead role, and links to the GitHub repository and Figma prototype. Black background with magenta accents.">
-  <meta name="description" content="Clarity: an AI assistant concept that turns scattered updates from email, LinkedIn and school portals into one prioritized list.">
+  <title>Clarity, an AI Productivity Assistant · Aditi Attavar</title>
+  <meta name="claude:search" content="A product case study page about Clarity, an AI productivity assistant concept for MSBA students. Readers see the competition recognition, a student scenario about scattered notifications, three capabilities (smart summarisation, intent recognition, contextual prioritisation) with examples, a five-step workflow, go-to-market and scoping decisions, pilot success targets, the team, and links to the Figma prototype, PRD and GitHub. Deep violet and lavender colours, part of a personal portfolio.">
+  <meta name="description" content="Clarity: an AI productivity assistant concept that summarises scattered updates and turns them into one prioritised, conversational to-do list. Semi-finalist, 6th Annual Global MSBA AI Case Competition.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/case-study.css">
+  <link rel="stylesheet" href="../assets/css/themes.css">
 </head>
-<body class="dp">
+<body class="dp theme-clarity">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -33,16 +34,19 @@
         <a class="cs-back" href="ai-product.html">← AI Product</a>
         <div class="cs-hero-grid">
           <div>
-            <p class="award-chip">Semi-finalist of 36 teams · Global MSBA AI Case Competition</p>
-            <h1>When every app says "urgent", nothing is</h1>
-            <p class="cs-dek">Students balancing classes and recruiting lose track of what matters across email, LinkedIn and school portals. Clarity is a concept for one assistant that summarizes and prioritizes all of it.</p>
-            <p class="cs-meta">Group case study · 6th Annual Global MSBA AI Case Competition · 2024</p>
+            <p class="award-chip">Semi-finalist — 6th Annual Global MSBA AI Case Competition</p>
+            <h1>What if your workflow understood you, instead of the other way around?</h1>
+            <p class="cs-dek">Students juggling classes, recruiting and campus life check half a dozen apps just to find out what matters today. Clarity is the AI assistant we designed to read all of it, summarise it, and turn it into one prioritised list you can talk to.</p>
+            <p class="cs-meta">Group project · Team of six · Product concept and Figma prototype</p>
+            <div class="cs-actions" style="margin-top:18px;justify-content:flex-start">
+              <a class="btn primary" href="https://www.figma.com/make/U5UEMWnrS4piR6Nuujgizk/Clarity-App?node-id=0-1&amp;t=dHBosWcq8cCtWlSO-1" target="_blank" rel="noopener">Explore Prototype</a>
+            </div>
           </div>
-          <figure class="cs-hero-img" style="aspect-ratio:16/10">
-            <img src="../assets/img/insights/clarity.svg" alt="Illustration of scattered notifications becoming a prioritized list on a phone" width="1280" height="800">
+          <figure class="cs-hero-img chart-cover">
+            <img src="../assets/img/projects/clarity-cover.jpg" alt="Illustration of scattered notifications flowing into one short, prioritised list on a phone" width="1600" height="1000">
           </figure>
         </div>
-        <p class="my-contribution"><strong>My contribution:</strong> I led the team of six, turned the interview findings into the product requirements document, and defined the success metrics and feature scope.</p>
+        <p class="my-contribution"><strong>My contribution:</strong> I led our team of six. I led the research, defined the product requirements document, success metrics and AI feature scope, and coordinated the team's collaboration and final presentation.</p>
       </div>
     </section>
 
@@ -50,13 +54,14 @@
       <div class="wrap">
         <div class="cs-narrow">
           <p class="num">The problem</p>
-          <h2>Designing for scarce attention</h2>
-          <p>More than 50 user interviews shaped a prototype that turns scattered updates from email, LinkedIn and school portals into one prioritized list.</p>
+          <h2>Nine apps, one Wednesday, and a career workshop nobody saw</h2>
+          <p>Our requirements document opens with a scenario every MSBA student recognised. It's Wednesday afternoon: two assignments are due, a stats quiz is coming, a recruiter may have replied on LinkedIn, and the group chat won't stop buzzing. Last week a career session was missed because the invite was buried in Outlook.</p>
+          <p>Finding out what actually matters means checking Gmail, Outlook, Brightspace, EngageSC, LinkedIn, WhatsApp and GroupMe, one after another. The information exists. The problem is that nothing brings it together or says what to do first.</p>
         </div>
-        <div class="cs-stats">
-          <div><b>50+</b><span>user interviews</span></div>
-          <div><b>80%</b><span>projected pilot sign-up rate</span></div>
-          <div><b>36</b><span>teams in the competition; we reached the semi-finals</span></div>
+        <div class="sides three" style="margin-top:22px">
+          <article><h3>Too many places</h3><p>Deadlines, invites and messages arrive through separate apps, each with its own alerts.</p></article>
+          <article><h3>Everything looks urgent</h3><p>A quiz, a recruiter reply and a dinner plan all arrive as the same kind of notification.</p></article>
+          <article><h3>Lists don't plan your day</h3><p>Even a good to-do list doesn't say what comes first or how long each task will take.</p></article>
         </div>
       </div>
     </section>
@@ -64,32 +69,99 @@
     <section class="cs">
       <div class="wrap">
         <div class="cs-narrow">
-          <p class="num">What we designed</p>
-          <h2>One assistant instead of six apps</h2>
+          <p class="num">What Clarity does</p>
+          <h2>Three capabilities, one calm screen</h2>
+          <p>Clarity connects to the tools students already use, with their permission, and does three things with what it finds.</p>
         </div>
-        <ol class="cs-steps">
-          <li><b>AI Summary</b><h3>Fewer things to read</h3><p>Condenses updates from email, LinkedIn and academic portals into short, actionable notes.</p></li>
-          <li><b>Smart To-Do List</b><h3>The right next task</h3><p>Reprioritizes tasks around deadlines and recruiting activity.</p></li>
-          <li><b>Contextual Chatbot</b><h3>Help in context</h3><p>Answers questions and sets reminders based on what the user is working on.</p></li>
-        </ol>
+        <div class="cl-caps">
+          <article>
+            <h3>Smart summarisation</h3>
+            <p>Condenses emails, course updates, event alerts and group chats into a short daily digest that keeps the deadlines, decisions and action items.</p>
+            <div class="cl-eg"><span>Example digest</span><ul><li>Stats quiz on Friday, case report due Sunday</li><li>PwC recruiter replied: coffee chat available Friday morning</li><li>Career workshop Friday, RSVP deadline tonight</li></ul></div>
+          </article>
+          <article>
+            <h3>Intent recognition</h3>
+            <p>Understands plain-language requests to the built-in chatbot and turns them into structured actions, splitting a request with several parts into ordered steps.</p>
+            <div class="cl-eg"><span>Example request</span><p>"Find all the parties and career fairs this week, but ignore anything before 10 AM."</p><p class="cl-arrow">→ filter events by type · by week · by start time → build a custom list</p></div>
+          </article>
+          <article>
+            <h3>Contextual prioritisation</h3>
+            <p>Orders tasks by deadline, importance and what depends on what, then suggests how much time each one needs, so the list doubles as a plan for the day.</p>
+            <div class="cl-eg"><span>Example answer</span><p>"What's the one thing I should not forget today?"</p><p class="cl-arrow">→ "RSVP for the Career Workshop: deadline 11:59 PM."</p></div>
+          </article>
+        </div>
+        <p class="small" style="margin-top:14px;max-width:760px">The examples come from the user scenarios in our product requirements document. Clarity was also designed to support more than one language; the prototype includes English and Chinese.</p>
       </div>
     </section>
 
-    <section class="cs tint cs-end">
+    <section class="cs tint">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <p class="num">How it works</p>
+          <h2>From a noisy inbox to a next step</h2>
+          <p>Underneath the three capabilities is one simple sequence. Each step narrows the noise, so the person only sees what's worth their attention.</p>
+        </div>
+        <ol class="cs-steps cl-flow">
+          <li><b>1</b><h3>Connect</h3><p>Pull in emails, calendar invites, assignment deadlines and event alerts, with the user's permission.</p></li>
+          <li><b>2</b><h3>Extract</h3><p>Pick out the facts that matter: dates, deadlines, people, places and events.</p></li>
+          <li><b>3</b><h3>Understand</h3><p>Work out what each item or request means, whether that's an RSVP, a task to schedule or a reply to read.</p></li>
+          <li><b>4</b><h3>Prioritise</h3><p>Score items by urgency, importance and dependencies, and estimate the time each one needs.</p></li>
+          <li><b>5</b><h3>Suggest</h3><p>Show the short list, the summary and the next action, and adapt when the user says what matters more.</p></li>
+        </ol>
+        <p class="concept-note">Clarity is a product concept with an interactive prototype built in Figma Make, not a launched app. It doesn't connect to real email or school accounts; the integrations and AI behaviour are designed and demonstrated, not deployed.</p>
+      </div>
+    </section>
+
+    <section class="cs">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <p class="num">Product thinking</p>
+          <h2>Built for one community first</h2>
+          <p>We designed for MSBA students before anyone else. A narrow first audience meant real scenarios, the right integrations, and a pilot we could actually run.</p>
+        </div>
+        <div class="pairs">
+          <div class="pair"><p class="from">Start small and visible</p><span class="arrow" aria-hidden="true"></span><p class="to">Launch with a pilot of 20 MSBA students and let their results spread by word of mouth</p></div>
+          <div class="pair"><p class="from">Earn an official stamp</p><span class="arrow" aria-hidden="true"></span><p class="to">Show professors and program staff fewer lost-assignment emails and better-prepared students</p></div>
+          <div class="pair"><p class="from">Keep it free for students</p><span class="arrow" aria-hidden="true"></span><p class="to">Fund it through partnerships with career services and recruiters instead</p></div>
+          <div class="pair"><p class="from">Say no to good ideas</p><span class="arrow" aria-hidden="true"></span><p class="to">Focus mode, progress reports, gamification and a post-graduation mode were deliberately left out of the first version</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs tint">
+      <div class="wrap">
+        <div class="cs-narrow">
+          <p class="num">Measuring success</p>
+          <h2>The targets we set for a pilot</h2>
+          <p>Clarity hasn't been piloted yet, so there are no real-world results. These are the success measures we defined in the product requirements document.</p>
+        </div>
+        <div class="cs-stats">
+          <div><b>70%</b><span>of the cohort signing up during the pilot</span></div>
+          <div><b>60%</b><span>using it every week</span></div>
+          <div><b>80%</b><span>positive feedback on summaries and priorities</span></div>
+          <div><b>+30</b><span>Net Promoter Score or higher</span></div>
+        </div>
+        <p class="small" style="margin-top:12px;max-width:760px">Targets, not outcomes. Alongside them we planned to track missed deadlines, tasks completed, connected platforms and how often students used the chatbot.</p>
+      </div>
+    </section>
+
+    <section class="cs cs-end">
       <div class="wrap">
         <div class="cs-narrow" style="margin-inline:auto">
-          <p class="num">The approach</p>
-          <h2>Research first, then requirements, then the prototype</h2>
-          <p>The interviews came before the features. Their findings became the product requirements document, the success metrics and the feature scope, and then a clickable prototype in Figma.</p>
-          <p class="note">Clarity is a concept and prototype, not a launched app. The pilot sign-up rate is a projection.</p>
+          <p class="num">What it showed</p>
+          <h2>The best assistant asks the least of you</h2>
+          <p>Clarity's value isn't in the AI on its own. It's in asking almost nothing of the user: connect once, read one summary, and change priorities by simply saying so. Designing for a specific group of people made that possible to picture, and to test next.</p>
+          <p class="credits"><strong>Team:</strong> Aditi Attavar, Aamna Aamir, Richa Desai, Hafsa, Chia Hsien (Emma) Lin and Sameen Yasar</p>
           <div class="cs-actions">
-            <a class="btn primary" href="https://www.figma.com/make/U5UEMWnrS4piR6Nuujgizk/Clarity-App?node-id=0-1&amp;t=dHBosWcq8cCtWlSO-1" target="_blank" rel="noopener">View prototype</a>
+            <a class="btn primary" href="https://www.figma.com/make/U5UEMWnrS4piR6Nuujgizk/Clarity-App?node-id=0-1&amp;t=dHBosWcq8cCtWlSO-1" target="_blank" rel="noopener">Explore Prototype</a>
+            <a class="btn" href="../viewer.html?doc=assets%2Fdocs%2Fclarity-prd.pdf&amp;title=Clarity%3A+product+requirements+document&amp;back=case-studies%2Fclarity.html">View Product Requirements Document</a>
             <a class="btn" href="https://github.com/AditiAttavar28/AI_Workflow_Automation_Clarity" target="_blank" rel="noopener">View on GitHub</a>
             <a class="btn" href="ai-product.html">Back to AI Product</a>
           </div>
         </div>
       </div>
     </section>
+
   </main>
 
   <footer class="site-footer">
